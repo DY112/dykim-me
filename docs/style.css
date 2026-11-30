@@ -134,8 +134,16 @@ section:has(.list) h2 { margin-top: 42px; }
 .pubs .first .txt { padding-top: 10px; }
 .pubs h3 { margin-bottom: 2px; font-size: 18.67px; line-height: 26px; }
 .pubs p, .won { margin-top: 8px; }
-/* one or two sentences on what the paper does, between its venue and its links */
-.pubs .desc { max-width: 46rem; line-height: 22px; color: var(--ink-2); text-wrap: pretty; }
+/* a paper, top to bottom: where it appeared (a small tag), its title, the people (quiet), what it does, any award, its links */
+.pubs .venue { display: inline-block; margin: 0 0 7px; padding: 1px 9px 2px; border-radius: 999px; background: var(--chip-2); color: var(--link); font-size: 12.5px; line-height: 18px; font-weight: 700; letter-spacing: 0.02em; }
+.pubs h3 { margin-bottom: 0; }
+.pubs .who { margin-top: 5px; font-size: 13.67px; line-height: 21px; color: var(--ink-2); }
+.pubs .who a { color: inherit; }
+.pubs .who a:hover { color: var(--link); }
+.pubs .who b { color: var(--strong); }
+.pubs .desc { max-width: 46rem; margin-top: 11px; line-height: 23px; text-wrap: pretty; }
+.pubs .won { margin-top: 9px; }
+.pubs .links { margin-top: 13px; }
 /* a paper's links: quiet chips that take the link colour under the pointer */
 .links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .links a { display: inline-flex; align-items: center; gap: 5px; padding: 2px 11px 3px 9px; border-radius: 999px; background: var(--chip); font-size: 13.33px; transition: background-color 0.2s ease, transform 0.15s ease; }
