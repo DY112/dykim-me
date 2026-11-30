@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCMNet: Calibrated Color Correction Matrices for Cross-Camera Color Constancy (ICCV 2025) | DongYoung Kim</title>
+<meta name="description" content="CCMNet is a learning-based white balance method that works on cameras it was never trained on, using the color correction matrices already calibrated in each camera ISP. ICCV 2025.">
+<meta name="author" content="DongYoung Kim">
+<link rel="canonical" href="https://www.dykim.me/projects/ccmnet/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DongYoung Kim">
+<meta property="og:title" content="CCMNet: Calibrated Color Correction Matrices for Cross-Camera Color Constancy (ICCV 2025) | DongYoung Kim">
+<meta property="og:description" content="CCMNet is a learning-based white balance method that works on cameras it was never trained on, using the color correction matrices already calibrated in each camera ISP. ICCV 2025.">
+<meta property="og:url" content="https://www.dykim.me/projects/ccmnet/">
+<meta property="og:image" content="https://www.dykim.me/img/ccmnet/teaser.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@dongyong0112">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../img/logo.gif">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "CCMNet: Leveraging Calibrated Color Correction Matrices for Cross-Camera Color Constancy", "name": "CCMNet: Leveraging Calibrated Color Correction Matrices for Cross-Camera Color Constancy", "datePublished": "2025", "author": [{"@type": "Person", "name": "Dongyoung Kim"}, {"@type": "Person", "name": "Mahmoud Afifi"}, {"@type": "Person", "name": "Dongyun Kim"}, {"@type": "Person", "name": "Michael S. Brown"}, {"@type": "Person", "name": "Seon Joo Kim"}], "publisher": {"@type": "Organization", "name": "ICCV"}, "sameAs": "https://arxiv.org/abs/2504.07959"}</script>
+<script>
+// before the first paint: the visitor's choice here (light, dark or system), and the theme it comes to
+{
+  const m = localStorage.getItem('theme') || 'system', r = document.documentElement;
+  r.dataset.mode = m; r.dataset.theme = m === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : m;
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../"><img src="../../img/logo.gif" alt="" width="40" height="40">DongYoung Kim</a>
+  <nav aria-label="Site">
+    <a href="../../">Home</a>
+    <div class="drop">
+      <button type="button" aria-haspopup="true" class="here">Projects 🔍<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></button>
+      <ul>
+        <li><a href="../../projects/lsmi/">LSMI</a></li>
+        <li><a href="../../projects/aid/">AID</a></li>
+        <li><a href="../../projects/ccmnet/">CCMNet</a></li>
+        <li><a href="https://dy112.github.io/rawgen-page/">RawGen</a></li>
+      </ul>
+    </div>
+    <a href="../../gallery/">Gallery 📷</a>
+    <div class="mode" role="group" aria-label="Colour mode">
+      <button type="button" data-set="light" aria-label="Light" aria-pressed="false"><svg class="g-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path class="rays" d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+      <button type="button" data-set="system" aria-label="Match this device" aria-pressed="false"><svg class="g-sys" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path class="stand" d="M9 20h6M12 16v4"/></svg></button>
+      <button type="button" data-set="dark" aria-label="Dark" aria-pressed="false"><svg class="g-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path class="star" d="M17 4.2v2.6M15.7 5.5h2.6"/></svg></button>
+    </div>
+  </nav>
+</header>
+
+<main>
+<article class="paper">
+  <header>
+    <h1>CCMNet: Leveraging Calibrated Color Correction Matrices for Cross-Camera Color Constancy</h1>
+    <p class="authors"><a href="../../">Dongyoung Kim</a><sup>1</sup>, <a href="https://www.mafifi.info">Mahmoud Afifi</a><sup>2</sup>, <a href="https://sites.google.com/view/dongyunkim/home">Dongyun Kim</a><sup>1</sup>, <a href="https://www.eecs.yorku.ca/~mbrown/">Michael S. Brown</a><sup>2</sup>, <a href="https://www.ciplab.kr/members/professor">Seon Joo Kim</a><sup>1</sup></p>
+    <p class="aff"><sup>1</sup>Yonsei University, <sup>2</sup>AI Center Toronto, Samsung Electronics</p>
+    <p class="venue">ICCV 2025</p>
+    <p class="links"><a href="https://arxiv.org/abs/2504.07959">Paper</a><a href="https://github.com/DY112/CCMNet">Code</a><a href="https://drive.google.com/file/d/1DaS3jnCcPSOUzq5ggrRDED-eM0fsYG3b/view?usp=sharing">Poster</a></p>
+  </header>
+  <section>
+    <iframe class="video" src="https://www.youtube-nocookie.com/embed/HDq8XtVVFLI" title="CCMNet: Leveraging Calibrated Color Correction Matrices for Cross-Camera Color Constancy" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    <figure class="fig"><img src="../../img/ccmnet/teaser.png" alt="An input raw image, C5 results with different additional images, our result and the ground truth, beside the guidance CCMNet takes from camera CCMs" width="1280" height="316" loading="lazy"></figure>
+  </section>
+  <section>
+    <h2>Abstract</h2>
+    <p>Computational color constancy, or white balancing, is a key module in a camera’s image signal processor (ISP) that corrects color casts from scene lighting. Because this operation occurs in the camera-specific raw color space, white balance algorithms must adapt to different cameras. This paper introduces a learning-based method for cross-camera color constancy that generalizes to new cameras without retraining. Our method leverages pre-calibrated color correction matrices (CCMs) available on ISPs that map the camera’s raw color space to a standard space (e.g., CIE XYZ). <b><i>Our method uses these CCMs to transform predefined illumination colors (i.e., along the Planckian locus) into the test camera&#39;s raw space. The mapped illuminants are encoded into a compact camera fingerprint embedding (CFE) that enables the network to adapt to unseen cameras.</i></b> To prevent overfitting due to limited cameras and CCMs during training, we introduce a data augmentation technique that interpolates between cameras and their CCMs. Experimental results across multiple datasets and backbones show that <b><i>our method achieves state-of-the-art cross-camera color constancy while remaining lightweight and relying only on data readily available in camera ISPs.</i></b></p>
+  </section>
+  <section>
+    <h2>Method</h2>
+    <figure class="fig"><img src="../../img/ccmnet/method.png" alt="The CCMNet architecture and how the camera fingerprint embedding is encoded" width="1280" height="491" loading="lazy"><figcaption><b>Overview of the CCMNet architecture.</b> <b>(A)</b> Based on CCC and C5, CCMNet includes a network f that generates filters and bias from the uv-histograms of the input image. To process query images from diverse camera domains with varying spectral sensitivities, CCMNet uses a camera fingerprint embedding (CFE) as guidance. <b>(B)</b> The CFE for three example cameras (A, B, V)—two real (A, B) and one imaginary (V)—is constructed by mapping predefined illuminants (2500K–7500K along the Planckian locus) from the CIE XYZ space to each camera’s native raw RGB space using calibrated CCMs. These values are converted into a 64 × 64 histogram and encoded into a 1D vector via a lightweight encoder.</figcaption></figure>
+  </section>
+  <section>
+    <h2>Results</h2>
+    <figure class="fig"><img src="../../img/ccmnet/results.png" alt="Four scenes: the input raw image, C5 results with different additional images, CCMNet and the ground truth" width="1280" height="718" loading="lazy"><figcaption><b>Qualitative results of CCMNet.</b> Our model has not been exposed to any images or CCMs from the cameras shown in the figure during training.</figcaption></figure>
+    <ul class="notes"><li>More visual results will be released soon. <b>Stay tuned!</b></li></ul>
+  </section>
+  <section>
+    <h2>BibTeX</h2>
+    <pre class="bib">@inproceedings{kim2025ccmnet,
+  title = {CCMNet: Leveraging Calibrated Color Correction Matrices for Cross-Camera Color Constancy},
+  author = {Dongyoung Kim and Mahmoud Afifi and Dongyun Kim and Michael S. Brown and Seon Joo Kim},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  year = {2025},
+  pages = {to appear},
+  url = {https://www.dykim.me/projects/ccmnet}
+}</pre>
+  </section>
+</article>
+</main>
+<script src="../../site.js"></script>
+</body>
+</html>

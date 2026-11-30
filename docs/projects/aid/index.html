@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AID: Attentive Illumination Decomposition for Multi-Illuminant White Balancing (CVPR 2024) | DongYoung Kim</title>
+<meta name="description" content="AID is a white balancing model built on slot attention: each slot stands for one illuminant, giving its chromaticity and weight map, which allows the lights in a photo to be edited one by one. CVPR 2024.">
+<meta name="author" content="DongYoung Kim">
+<link rel="canonical" href="https://www.dykim.me/projects/aid/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DongYoung Kim">
+<meta property="og:title" content="AID: Attentive Illumination Decomposition for Multi-Illuminant White Balancing (CVPR 2024) | DongYoung Kim">
+<meta property="og:description" content="AID is a white balancing model built on slot attention: each slot stands for one illuminant, giving its chromaticity and weight map, which allows the lights in a photo to be edited one by one. CVPR 2024.">
+<meta property="og:url" content="https://www.dykim.me/projects/aid/">
+<meta property="og:image" content="https://www.dykim.me/img/aid/method.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@dongyong0112">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../img/logo.gif">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Attentive Illumination Decomposition Model for Multi-Illuminant White Balancing", "name": "Attentive Illumination Decomposition Model for Multi-Illuminant White Balancing", "datePublished": "2024", "author": [{"@type": "Person", "name": "Dongyoung Kim"}, {"@type": "Person", "name": "Jinwoo Kim"}, {"@type": "Person", "name": "Junsang Yu"}, {"@type": "Person", "name": "Seon Joo Kim"}], "publisher": {"@type": "Organization", "name": "CVPR"}, "sameAs": "https://arxiv.org/abs/2402.18277"}</script>
+<script>
+// before the first paint: the visitor's choice here (light, dark or system), and the theme it comes to
+{
+  const m = localStorage.getItem('theme') || 'system', r = document.documentElement;
+  r.dataset.mode = m; r.dataset.theme = m === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : m;
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../"><img src="../../img/logo.gif" alt="" width="40" height="40">DongYoung Kim</a>
+  <nav aria-label="Site">
+    <a href="../../">Home</a>
+    <div class="drop">
+      <button type="button" aria-haspopup="true" class="here">Projects 🔍<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></button>
+      <ul>
+        <li><a href="../../projects/lsmi/">LSMI</a></li>
+        <li><a href="../../projects/aid/">AID</a></li>
+        <li><a href="../../projects/ccmnet/">CCMNet</a></li>
+        <li><a href="https://dy112.github.io/rawgen-page/">RawGen</a></li>
+      </ul>
+    </div>
+    <a href="../../gallery/">Gallery 📷</a>
+    <div class="mode" role="group" aria-label="Colour mode">
+      <button type="button" data-set="light" aria-label="Light" aria-pressed="false"><svg class="g-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path class="rays" d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+      <button type="button" data-set="system" aria-label="Match this device" aria-pressed="false"><svg class="g-sys" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path class="stand" d="M9 20h6M12 16v4"/></svg></button>
+      <button type="button" data-set="dark" aria-label="Dark" aria-pressed="false"><svg class="g-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path class="star" d="M17 4.2v2.6M15.7 5.5h2.6"/></svg></button>
+    </div>
+  </nav>
+</header>
+
+<main>
+<article class="paper">
+  <header>
+    <h1>Attentive Illumination Decomposition Model for Multi-Illuminant White Balancing</h1>
+    <p class="authors"><a href="../../">Dongyoung Kim</a><sup>1</sup>, <a href="https://sites.google.com/view/hello-jinwoo">Jinwoo Kim</a><sup>1</sup>, <a href="https://sites.google.com/icq.korea.ac.kr/junsangyoo">Junsang Yu</a><sup>2</sup>, <a href="https://www.ciplab.kr/members/professor">Seon Joo Kim</a><sup>1</sup></p>
+    <p class="aff"><sup>1</sup>Yonsei University, <sup>2</sup>Samsung Advanced Institute of Technology</p>
+    <p class="venue">CVPR 2024</p>
+    <p class="links"><a href="https://arxiv.org/abs/2402.18277">Paper</a><a href="https://github.com/DY112/AID">Code</a><a href="https://www.youtube.com/watch?v=f2yNsVVS2h0">Video</a><a href="https://drive.google.com/file/d/1PRuq3D5uwHzN8ARO5eMp_S5_cWvovmlc/view?usp=sharing">Poster</a><a href="https://openaccess.thecvf.com/content/CVPR2024/supplemental/Kim_Attentive_Illumination_Decomposition_CVPR_2024_supplemental.pdf">Supp</a></p>
+  </header>
+  <section>
+    <h2>Abstract</h2>
+    <p>White balance (WB) algorithms in many commercial cameras assume single and uniform illumination, leading to undesirable results when multiple lighting sources with different chromaticities exist in the scene. Prior research on multi-illuminant WB typically predicts illumination at the pixel level without fully grasping the scene&#39;s actual lighting conditions, including the number and color of light sources. This often results in unnatural outcomes lacking in overall consistency. To handle this problem, <b><i>we present a deep white balancing model that leverages the slot attention, where each slot is in charge of representing individual illuminants. This design enables the model to generate chromaticities and weight maps for individual illuminants, which are then fused to compose the final illumination map.</i></b> Furthermore, we propose the centroid-matching loss, which regulates the activation of each slot based on the color range, thereby enhancing the model to separate illumination more effectively. <b><i>Our method achieves the state-of-the-art performance on both single- and multi-illuminant WB benchmarks, and also offers additional information such as the number of illuminants in the scene and their chromaticity. This capability allows for illumination editing</i></b><i>,</i> an application not feasible with prior methods.</p>
+  </section>
+  <section>
+    <h2>Method</h2>
+    <figure class="fig"><img src="../../img/aid/method.png" alt="The AID model: an encoder, iterative slot attention, and per-slot chromaticities and weight maps that are fused into the mixed illumination map" width="1280" height="753" loading="lazy"></figure>
+  </section>
+  <section>
+    <h2>Centroid-Matching Loss</h2>
+    <ul class="notes">
+      <li>We propose novel centroid-matching loss</li>
+      <li>This loss guides whether slots are active or not based on the chromaticity of the GT illuminant</li>
+      <li>Without this loss, all slots would be activated and intervene in the prediction</li>
+      <li>But with the introduction of the centroid matching loss, the correct slots are activated appropriately and the rest are deactivated</li>
+    </ul>
+    <figure class="fig"><img src="../../img/aid/loss.png" alt="The three steps of the loss: K-means clustering, centroid matching, and the loss computed on matching indices" width="1280" height="291" loading="lazy"></figure>
+    <figure class="fig"><img src="../../img/aid/slots.png" alt="Slots without and with the matching loss, each beside the predicted illumination map and the ground truth" width="1280" height="1094" loading="lazy"></figure>
+  </section>
+  <section>
+    <h2>Multi-Illuminant Chromaticity Manipulation Demo</h2>
+    <ul class="notes">
+      <li>Each scene in the demo video has two light sources, except for the first scene</li>
+      <li>Our model predicts the chromaticity and weight map for each light source</li>
+      <li>You can control the chromaticity of each light source using a fully decomposed illumination map</li>
+    </ul>
+    <iframe class="video" src="https://www.youtube-nocookie.com/embed/f2yNsVVS2h0" title="Demo: Attentive Illumination Decomposition for Multi-Illuminant WB" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    <figure class="fig"><img src="../../img/aid/demo.png" alt="Two scenes shown as input, decomposition, white balance per illuminant, full white balance and illuminant manipulation" width="1280" height="466" loading="lazy"></figure>
+  </section>
+  <section>
+    <h2>BibTeX</h2>
+    <pre class="bib">@inproceedings{kim2024attentive,
+  title={Attentive Illumination Decomposition Model for Multi-Illuminant White Balancing},
+  author={Kim, Dongyoung and Kim, Jinwoo and Yu, Junsang and Kim, Seon Joo},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages={25512--25521},
+  year={2024}
+}</pre>
+  </section>
+</article>
+</main>
+<script src="../../site.js"></script>
+</body>
+</html>

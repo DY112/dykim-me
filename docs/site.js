@@ -1,0 +1,34 @@
+// colour mode: light, dark, or whatever the device asks for. The new colours open in a circle from the button pressed.
+{
+  const r = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)'), btns = document.querySelectorAll('.mode button');
+  const theme = (m) => (m === 'system' ? (dark.matches ? 'dark' : 'light') : m);
+  const mark = () => btns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.set === r.dataset.mode));
+  const apply = (m) => { r.dataset.mode = m; r.dataset.theme = theme(m); mark(); };
+  const go = (m, x, y) => {
+    if (theme(m) === r.dataset.theme || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply(m);
+    r.style.setProperty('--vx', x + 'px'); r.style.setProperty('--vy', y + 'px');
+    r.style.setProperty('--vr', Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 'px');
+    document.startViewTransition(() => apply(m));
+  };
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const q = b.getBoundingClientRect(); localStorage.setItem('theme', b.dataset.set); go(b.dataset.set, q.left + q.width / 2, q.top + q.height / 2);
+  }));
+  dark.addEventListener('change', () => { if (r.dataset.mode === 'system') go('system', innerWidth / 2, 0); });
+  mark();
+}
+// each paper link gets its glyph in front of the word; the part marked mv is the one that moves under the pointer
+{
+  const G = {
+    'Project page': ['g-page', '<path d="M10 5.5H6.5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V14"/><path class="mv" d="M13.5 4.5h6v6M19.5 4.5l-8 8"/>'],
+    Paper: ['g-doc', '<path d="M13.5 3.5h-6A1.5 1.5 0 0 0 6 5v14a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 19V8z"/><path class="mv" d="M13.5 3.5V8H18"/><path d="M9 12.5h6M9 16h4"/>'],
+    Code: ['g-code', '<path class="mv l" d="M8.5 7.5 4 12l4.5 4.5"/><path class="mv r" d="M15.5 7.5 20 12l-4.5 4.5"/>'],
+    Video: ['g-play', '<rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path class="mv" d="M10.5 9.3v5.4l4.4-2.7z"/>'],
+    Data: ['g-data', '<ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v11c0 1.7 3.1 3 7 3s7-1.3 7-3v-11"/><path class="mv" d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>'],
+    Poster: ['g-post', '<rect x="5" y="3.5" width="14" height="17" rx="1.5"/><rect class="mv" x="8" y="6.5" width="8" height="5.5" rx="0.5"/><path d="M8 15.5h8"/>'],
+    Supp: ['g-clip', '<path class="mv" d="m19 11.5-7 7a4.5 4.5 0 0 1-6.4-6.4l7.5-7.5a3 3 0 0 1 4.3 4.3l-7.5 7.4a1.5 1.5 0 0 1-2.1-2.1l6.8-6.8"/>'],
+    'Challenge paper': ['g-cup', '<g class="mv"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.7 3.3M16 6h2.5a2.5 2.5 0 0 1-2.7 3.3"/></g><path d="M12 13v4M8.5 20h7"/>'],
+  };
+  for (const a of document.querySelectorAll('.links a')) {
+    const g = G[a.textContent]; if (g) a.insertAdjacentHTML('afterbegin', `<svg class="${g[0]}" viewBox="0 0 24 24" aria-hidden="true">${g[1]}</svg>`);
+  }
+}

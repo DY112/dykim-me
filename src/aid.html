@@ -1,0 +1,48 @@
+<article class="paper">
+  <header>
+    <h1>Attentive Illumination Decomposition Model for Multi-Illuminant White Balancing</h1>
+    <p class="authors"><a href="{R}">Dongyoung Kim</a><sup>1</sup>, <a href="https://sites.google.com/view/hello-jinwoo">Jinwoo Kim</a><sup>1</sup>, <a href="https://sites.google.com/icq.korea.ac.kr/junsangyoo">Junsang Yu</a><sup>2</sup>, <a href="https://www.ciplab.kr/members/professor">Seon Joo Kim</a><sup>1</sup></p>
+    <p class="aff"><sup>1</sup>Yonsei University, <sup>2</sup>Samsung Advanced Institute of Technology</p>
+    <p class="venue">CVPR 2024</p>
+    <p class="links"><a href="https://arxiv.org/abs/2402.18277">Paper</a><a href="https://github.com/DY112/AID">Code</a><a href="https://www.youtube.com/watch?v=f2yNsVVS2h0">Video</a><a href="https://drive.google.com/file/d/1PRuq3D5uwHzN8ARO5eMp_S5_cWvovmlc/view?usp=sharing">Poster</a><a href="https://openaccess.thecvf.com/content/CVPR2024/supplemental/Kim_Attentive_Illumination_Decomposition_CVPR_2024_supplemental.pdf">Supp</a></p>
+  </header>
+  <section>
+    <h2>Abstract</h2>
+    <p>White balance (WB) algorithms in many commercial cameras assume single and uniform illumination, leading to undesirable results when multiple lighting sources with different chromaticities exist in the scene. Prior research on multi-illuminant WB typically predicts illumination at the pixel level without fully grasping the scene&#39;s actual lighting conditions, including the number and color of light sources. This often results in unnatural outcomes lacking in overall consistency. To handle this problem, <b><i>we present a deep white balancing model that leverages the slot attention, where each slot is in charge of representing individual illuminants. This design enables the model to generate chromaticities and weight maps for individual illuminants, which are then fused to compose the final illumination map.</i></b> Furthermore, we propose the centroid-matching loss, which regulates the activation of each slot based on the color range, thereby enhancing the model to separate illumination more effectively. <b><i>Our method achieves the state-of-the-art performance on both single- and multi-illuminant WB benchmarks, and also offers additional information such as the number of illuminants in the scene and their chromaticity. This capability allows for illumination editing</i></b><i>,</i> an application not feasible with prior methods.</p>
+  </section>
+  <section>
+    <h2>Method</h2>
+    <figure class="fig"><img src="{R}img/aid/method.png" alt="The AID model: an encoder, iterative slot attention, and per-slot chromaticities and weight maps that are fused into the mixed illumination map" width="1280" height="753" loading="lazy"></figure>
+  </section>
+  <section>
+    <h2>Centroid-Matching Loss</h2>
+    <ul class="notes">
+      <li>We propose novel centroid-matching loss</li>
+      <li>This loss guides whether slots are active or not based on the chromaticity of the GT illuminant</li>
+      <li>Without this loss, all slots would be activated and intervene in the prediction</li>
+      <li>But with the introduction of the centroid matching loss, the correct slots are activated appropriately and the rest are deactivated</li>
+    </ul>
+    <figure class="fig"><img src="{R}img/aid/loss.png" alt="The three steps of the loss: K-means clustering, centroid matching, and the loss computed on matching indices" width="1280" height="291" loading="lazy"></figure>
+    <figure class="fig"><img src="{R}img/aid/slots.png" alt="Slots without and with the matching loss, each beside the predicted illumination map and the ground truth" width="1280" height="1094" loading="lazy"></figure>
+  </section>
+  <section>
+    <h2>Multi-Illuminant Chromaticity Manipulation Demo</h2>
+    <ul class="notes">
+      <li>Each scene in the demo video has two light sources, except for the first scene</li>
+      <li>Our model predicts the chromaticity and weight map for each light source</li>
+      <li>You can control the chromaticity of each light source using a fully decomposed illumination map</li>
+    </ul>
+    <iframe class="video" src="https://www.youtube-nocookie.com/embed/f2yNsVVS2h0" title="Demo: Attentive Illumination Decomposition for Multi-Illuminant WB" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    <figure class="fig"><img src="{R}img/aid/demo.png" alt="Two scenes shown as input, decomposition, white balance per illuminant, full white balance and illuminant manipulation" width="1280" height="466" loading="lazy"></figure>
+  </section>
+  <section>
+    <h2>BibTeX</h2>
+    <pre class="bib">@inproceedings{kim2024attentive,
+  title={Attentive Illumination Decomposition Model for Multi-Illuminant White Balancing},
+  author={Kim, Dongyoung and Kim, Jinwoo and Yu, Junsang and Kim, Seon Joo},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages={25512--25521},
+  year={2024}
+}</pre>
+  </section>
+</article>

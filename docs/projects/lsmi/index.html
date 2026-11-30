@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LSMI: Large Scale Multi-Illuminant Dataset (ICCV 2021) | DongYoung Kim</title>
+<meta name="description" content="LSMI is a dataset of 7,486 images of more than 2,700 scenes lit by two or three illuminants, with pixel-wise ground truth illumination, for multi-illuminant white balance. ICCV 2021.">
+<meta name="author" content="DongYoung Kim">
+<link rel="canonical" href="https://www.dykim.me/projects/lsmi/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DongYoung Kim">
+<meta property="og:title" content="LSMI: Large Scale Multi-Illuminant Dataset (ICCV 2021) | DongYoung Kim">
+<meta property="og:description" content="LSMI is a dataset of 7,486 images of more than 2,700 scenes lit by two or three illuminants, with pixel-wise ground truth illumination, for multi-illuminant white balance. ICCV 2021.">
+<meta property="og:url" content="https://www.dykim.me/projects/lsmi/">
+<meta property="og:image" content="https://www.dykim.me/img/lsmi/teaser.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@dongyong0112">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../img/logo.gif">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Large Scale Multi-Illuminant (LSMI) Dataset for Developing White Balance Algorithm Under Mixed Illumination", "name": "Large Scale Multi-Illuminant (LSMI) Dataset for Developing White Balance Algorithm Under Mixed Illumination", "datePublished": "2021", "author": [{"@type": "Person", "name": "Dongyoung Kim"}, {"@type": "Person", "name": "Jinwoo Kim"}, {"@type": "Person", "name": "Seonghyeon Nam"}, {"@type": "Person", "name": "Dongwoo Lee"}, {"@type": "Person", "name": "Yeonkyung Lee"}, {"@type": "Person", "name": "Nahyup Kang"}, {"@type": "Person", "name": "Hyong-Euk Lee"}, {"@type": "Person", "name": "ByungIn Yoo"}, {"@type": "Person", "name": "Jae-Joon Han"}, {"@type": "Person", "name": "Seon Joo Kim"}], "publisher": {"@type": "Organization", "name": "ICCV"}, "sameAs": "https://openaccess.thecvf.com/content/ICCV2021/html/Kim_Large_Scale_Multi-Illuminant_LSMI_Dataset_for_Developing_White_Balance_Algorithm_ICCV_2021_paper.html"}</script>
+<script>
+// before the first paint: the visitor's choice here (light, dark or system), and the theme it comes to
+{
+  const m = localStorage.getItem('theme') || 'system', r = document.documentElement;
+  r.dataset.mode = m; r.dataset.theme = m === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : m;
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../"><img src="../../img/logo.gif" alt="" width="40" height="40">DongYoung Kim</a>
+  <nav aria-label="Site">
+    <a href="../../">Home</a>
+    <div class="drop">
+      <button type="button" aria-haspopup="true" class="here">Projects 🔍<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></button>
+      <ul>
+        <li><a href="../../projects/lsmi/">LSMI</a></li>
+        <li><a href="../../projects/aid/">AID</a></li>
+        <li><a href="../../projects/ccmnet/">CCMNet</a></li>
+        <li><a href="https://dy112.github.io/rawgen-page/">RawGen</a></li>
+      </ul>
+    </div>
+    <a href="../../gallery/">Gallery 📷</a>
+    <div class="mode" role="group" aria-label="Colour mode">
+      <button type="button" data-set="light" aria-label="Light" aria-pressed="false"><svg class="g-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path class="rays" d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+      <button type="button" data-set="system" aria-label="Match this device" aria-pressed="false"><svg class="g-sys" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path class="stand" d="M9 20h6M12 16v4"/></svg></button>
+      <button type="button" data-set="dark" aria-label="Dark" aria-pressed="false"><svg class="g-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path class="star" d="M17 4.2v2.6M15.7 5.5h2.6"/></svg></button>
+    </div>
+  </nav>
+</header>
+
+<main>
+<article class="paper">
+  <header>
+    <h1>Large Scale Multi-Illuminant (LSMI) Dataset for Developing White Balance Algorithm Under Mixed Illumination</h1>
+    <p class="authors"><a href="../../">Dongyoung Kim</a><sup>1</sup>, <a href="https://sites.google.com/view/hello-jinwoo">Jinwoo Kim</a><sup>1</sup>, <a href="https://shnnam.github.io">Seonghyeon Nam</a><sup>2</sup>, Dongwoo Lee<sup>1</sup>, Yeonkyung Lee<sup>3</sup>, Nahyup Kang<sup>3</sup>, Hyong-Euk Lee<sup>3</sup>, ByungIn Yoo<sup>3</sup>, Jae-Joon Han<sup>3</sup>, <a href="https://www.ciplab.kr/members/professor">Seon Joo Kim</a><sup>1</sup></p>
+    <p class="aff"><sup>1</sup>Yonsei University, <sup>2</sup>York University, <sup>3</sup>Samsung Advanced Institute of Technology</p>
+    <p class="venue">ICCV 2021</p>
+    <p class="links"><a href="https://openaccess.thecvf.com/content/ICCV2021/papers/Kim_Large_Scale_Multi-Illuminant_LSMI_Dataset_for_Developing_White_Balance_Algorithm_ICCV_2021_paper.pdf">Paper</a><a href="https://github.com/DY112/LSMI-dataset">Code</a><a href="https://www.youtube.com/watch?v=i8OAdYryig0">Video</a><a href="https://docs.google.com/forms/u/1/d/e/1FAIpQLSebVNC_lBq1K-UgKpp2G2A5nUygbY_qWmaaO3vDOA9yV2zbUA/viewform?usp=send_form">Data</a><a href="https://drive.google.com/file/d/1gTDRG3Wg3vZjoj_AX5yV6fq8Vt7hzzdZ/view?usp=sharing">Poster</a><a href="https://openaccess.thecvf.com/content/ICCV2021/supplemental/Kim_Large_Scale_Multi-Illuminant_ICCV_2021_supplemental.pdf">Supp</a></p>
+  </header>
+  <section>
+    <h2>Abstract</h2>
+    <div class="split">
+      <p><b><i>We introduce a Large Scale Multi-Illuminant (LSMI) Dataset that contains 7,486 images, captured with three different cameras on more than 2,700 scenes with two or three illuminants.</i></b> For each image in the dataset, the new dataset provides not only the pixel-wise ground truth illumination but also the chromaticity of each illuminant in the scene and the mixture ratio of illuminants per pixel. Images in our dataset are mostly captured with illuminants existing in the scene, and the ground truth illumination is computed by taking the difference between the images with different illumination combination. Therefore, our dataset captures natural composition in the real-world setting with wide field-of-view, providing more extensive dataset compared to existing datasets for multi-illumination white balance. As conventional single illuminant white balance algorithms cannot be directly applied, we also apply per-pixel DNN-based white balance algorithm and show its effectiveness against using patch-wise white balancing. We validate the benefits of our dataset through extensive analysis including a user-study, and expect the dataset to make meaningful contribution for future work in white balancing.</p>
+      <figure class="fig"><img src="../../img/lsmi/teaser.png" alt="Three scenes under mixed light, each beside its per-pixel illuminant map" width="1280" height="1449" loading="lazy"></figure>
+    </div>
+  </section>
+  <section>
+    <h2>Capturing Environment</h2>
+    <div class="pair">
+      <figure class="fig"><img src="../../img/lsmi/scene-2.gif" alt="A room photographed as its two lights are switched in turn" width="1280" height="719" loading="lazy"><figcaption>2-illuminant Scene</figcaption></figure>
+      <figure class="fig"><img src="../../img/lsmi/scene-3.gif" alt="A desk photographed as its three lights are switched in turn" width="1280" height="719" loading="lazy"><figcaption>3-illuminant Scene</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2>Pixel-level GT Labeling Method</h2>
+    <figure class="fig"><img src="../../img/lsmi/labeling.png" alt="How the ground truth is made: one light is isolated by subtracting two shots, then the coefficient map and illumination map follow" width="1280" height="492" loading="lazy"></figure>
+  </section>
+  <section>
+    <h2>Samples</h2>
+    <figure class="fig"><img src="../../img/lsmi/samples.png" alt="Sample scenes: the original photo, its coefficient map and the white-balanced result" width="1280" height="822" loading="lazy"><figcaption>*Images are converted to sRGB after WB for visibility</figcaption></figure>
+  </section>
+  <section>
+    <h2>BibTeX</h2>
+    <pre class="bib">@inproceedings{kim2021large,
+  title={Large Scale Multi-Illuminant (LSMI) Dataset for Developing White Balance Algorithm Under Mixed Illumination},
+  author={Kim, Dongyoung and Kim, Jinwoo and Nam, Seonghyeon and Lee, Dongwoo and Lee, Yeonkyung and Kang, Nahyup and Lee, Hyong-Euk and Yoo, ByungIn and Han, Jae-Joon and Kim, Seon Joo},
+  booktitle={Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages={2410--2419},
+  year={2021}
+}</pre>
+  </section>
+</article>
+</main>
+<script src="../../site.js"></script>
+</body>
+</html>

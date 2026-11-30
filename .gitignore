@@ -1,0 +1,8 @@
+# only the site goes to GitHub: its pages (docs/), their sources (src/, build.py) and this file
+/*
+!/.gitignore
+!/README.md
+!/build.py
+!/src/
+!/docs/
+.DS_Store

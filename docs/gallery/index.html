@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery | DongYoung Kim</title>
+<meta name="description" content="Photographs by DongYoung Kim: city skylines, bridges at night, forests and light trails.">
+<meta name="author" content="DongYoung Kim">
+<link rel="canonical" href="https://www.dykim.me/gallery/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DongYoung Kim">
+<meta property="og:title" content="Gallery | DongYoung Kim">
+<meta property="og:description" content="Photographs by DongYoung Kim: city skylines, bridges at night, forests and light trails.">
+<meta property="og:url" content="https://www.dykim.me/gallery/">
+<meta property="og:image" content="https://www.dykim.me/img/gallery/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@dongyong0112">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../img/logo.gif">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ImageGallery", "name": "Gallery", "url": "https://www.dykim.me/gallery/", "author": {"@id": "https://www.dykim.me/#me"}}</script>
+<script>
+// before the first paint: the visitor's choice here (light, dark or system), and the theme it comes to
+{
+  const m = localStorage.getItem('theme') || 'system', r = document.documentElement;
+  r.dataset.mode = m; r.dataset.theme = m === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : m;
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><img src="../img/logo.gif" alt="" width="40" height="40">DongYoung Kim</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <div class="drop">
+      <button type="button" aria-haspopup="true">Projects 🔍<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></button>
+      <ul>
+        <li><a href="../projects/lsmi/">LSMI</a></li>
+        <li><a href="../projects/aid/">AID</a></li>
+        <li><a href="../projects/ccmnet/">CCMNet</a></li>
+        <li><a href="https://dy112.github.io/rawgen-page/">RawGen</a></li>
+      </ul>
+    </div>
+    <a href="../gallery/" aria-current="page">Gallery 📷</a>
+    <div class="mode" role="group" aria-label="Colour mode">
+      <button type="button" data-set="light" aria-label="Light" aria-pressed="false"><svg class="g-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path class="rays" d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+      <button type="button" data-set="system" aria-label="Match this device" aria-pressed="false"><svg class="g-sys" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path class="stand" d="M9 20h6M12 16v4"/></svg></button>
+      <button type="button" data-set="dark" aria-label="Dark" aria-pressed="false"><svg class="g-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path class="star" d="M17 4.2v2.6M15.7 5.5h2.6"/></svg></button>
+    </div>
+  </nav>
+</header>
+
+<main>
+<article class="gallery">
+  <h1>Gallery 📷</h1>
+  <p>As a vision researcher, I enjoy taking pictures! 📸</p>
+  <div class="shots"><img src="../img/gallery/01.jpg" alt="City towers across the river on a clear day" width="1280" height="1599" loading="lazy" style="--r: 0.8005"><img src="../img/gallery/02.jpg" alt="A lamp-lit cafe interior at night" width="1179" height="1033" loading="lazy" style="--r: 1.1413"></div>
+  <div class="shots"><img src="../img/gallery/03.jpg" alt="A bridge in blue light at dusk" width="1280" height="848" loading="lazy" style="--r: 1.5094"><img src="../img/gallery/04.jpg" alt="A lit bridge reflected in the river at night" width="1280" height="853" loading="lazy" style="--r: 1.5006"></div>
+  <div class="shots"><img src="../img/gallery/05.jpg" alt="Looking up into a tall tree" width="1176" height="1766" loading="lazy" style="--r: 0.6659"><img src="../img/gallery/06.jpg" alt="Two people in silhouette under a tree at sunset" width="1280" height="1920" loading="lazy" style="--r: 0.6667"><img src="../img/gallery/07.jpg" alt="Sunbeams through a forest" width="1202" height="1805" loading="lazy" style="--r: 0.6659"></div>
+  <div class="shots"><img src="../img/gallery/08.jpg" alt="Light trails along a road at night" width="1280" height="848" loading="lazy" style="--r: 1.5094"><img src="../img/gallery/09.jpg" alt="A lit palace gate with light trails in front" width="1280" height="853" loading="lazy" style="--r: 1.5006"></div>
+</article>
+</main>
+<script src="../site.js"></script>
+</body>
+</html>
