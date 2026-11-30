@@ -117,6 +117,12 @@ main .list.wide > li { display: grid; grid-template-columns: 6.5rem minmax(0, 1f
 .rv.in { opacity: 1; transform: none; }
 
 @media (max-width: 47.99rem) {
+  /* the bar grows to hold the opened menu (its height is fixed only on wide screens) */
+  .top { height: auto; min-height: 60px; padding: 0 12px 0 18px; }
+  .brand { height: 60px; }
+  .top.open { background: var(--bg); }   /* nothing shows through behind the opened menu */
+  .navin > a, .drop > button { padding: 11px 14px; font-size: 16.5px; }
+  .drop ul { border-radius: 0; }
   main { width: calc(100% - 40px); }
   .intro { padding: 28px 0 40px; }
   .intro .pic { max-width: 168px; }
