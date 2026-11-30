@@ -106,6 +106,9 @@ section:has(.list) h2 { margin-top: 42px; }
 .exp > li:nth-child(even) { padding-left: 11px; column-gap: 28px; }
 .exp > li > div { padding-top: 9px; }
 .exp ul { padding-left: 20px; }
+/* one place, two roles: each role's dates beside its title, the earlier role under the later */
+.exp .when { margin-left: 6px; font-size: 13.33px; font-weight: 400; color: var(--ink-2); white-space: nowrap; }
+.exp .then { margin-top: 14px; }
 
 .pubs .row { padding: 24px 0 25px; border-top: 1px solid var(--line); }
 .pubs .row.first { margin-top: 15px; padding-top: 26px; border-top: 0; }
