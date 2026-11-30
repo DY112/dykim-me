@@ -48,19 +48,19 @@ button, .links a { -webkit-tap-highlight-color: transparent; }
 .theme .orb { fill: currentColor; }
 .theme .rays, .theme .sys { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .theme .orb, .theme .cut, .theme .rays, .theme .sys { transform-box: view-box; transform-origin: 12px 12px; transition: transform 0.55s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.25s ease; }
-.theme .cut { transform: translate(14px, -12px); }
+.theme .cut { transform: translate(-14px, -12px); }
 .theme .sys { stroke-linejoin: round; opacity: 0; transform: scale(0.4); }
-[data-mode="dark"] .theme svg { transform: rotate(-20deg); }
+[data-mode="dark"] .theme svg { transform: rotate(90deg); }   /* the sun turns clockwise into the moon; drawn a quarter turn back so it ends upright */
 [data-mode="dark"] .theme .orb { transform: scale(1.75); }
 [data-mode="dark"] .theme .cut { transform: none; }
 [data-mode="dark"] .theme .rays, [data-mode="system"] .theme .rays { transform: rotate(-60deg) scale(0.3); opacity: 0; }
 [data-mode="system"] .theme .orb { transform: scale(0); opacity: 0; }
 [data-mode="system"] .theme .sys { opacity: 1; transform: none; }
-/* under the pointer the glyph stirs: the sun's rays turn, the moon tips further, the monitor's stand dips */
+/* under the pointer the glyph stirs: the sun's rays turn, the moon leans a little and grows, the monitor's stand dips */
 .theme .sys path { transform-box: fill-box; transform-origin: center; transition: transform 0.3s ease; }
 @media (hover: hover) {
   [data-mode="light"] .theme:hover .rays { transform: rotate(45deg); }
-  [data-mode="dark"] .theme:hover svg { transform: rotate(-42deg); }
+  [data-mode="dark"] .theme:hover svg { transform: rotate(76deg) scale(1.12); }
   [data-mode="system"] .theme:hover .sys path { transform: translateY(1.5px); }
   [data-mode="system"] .theme:hover .sys { transform: translateY(-1px); }
 }
