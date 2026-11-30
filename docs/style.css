@@ -72,6 +72,7 @@ button, .links a { -webkit-tap-highlight-color: transparent; }
 .open .burger i:nth-child(2) { transform: scaleX(0); opacity: 0; }
 .open .burger i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 /* changing theme: the new colours open in a circle from the button (index.html sets where and how far) */
+.vt .top { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { animation: open 0.65s cubic-bezier(0.4, 0, 0.2, 1); }
 @keyframes open { from { clip-path: circle(0 at var(--vx) var(--vy)); } to { clip-path: circle(var(--vr) at var(--vx) var(--vy)); } }

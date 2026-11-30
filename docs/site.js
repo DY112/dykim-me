@@ -8,7 +8,8 @@
     if (theme(m) === r.dataset.theme || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return set(m);
     r.style.setProperty('--vx', x + 'px'); r.style.setProperty('--vy', y + 'px');
     r.style.setProperty('--vr', Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 'px');
-    document.startViewTransition(() => set(m));
+    r.classList.add('vt');   // the bar is see-through glass; a snapshot of it loses what is behind, so it goes solid for the change
+    document.startViewTransition(() => set(m)).finished.finally(() => r.classList.remove('vt'));
   };
   b.addEventListener('click', () => {
     const q = b.getBoundingClientRect(), m = NEXT[r.dataset.mode];
