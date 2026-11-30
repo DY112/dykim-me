@@ -24,10 +24,10 @@
 <link rel="stylesheet" href="../../style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Attentive Illumination Decomposition Model for Multi-Illuminant White Balancing", "name": "Attentive Illumination Decomposition Model for Multi-Illuminant White Balancing", "datePublished": "2024", "author": [{"@type": "Person", "name": "Dongyoung Kim"}, {"@type": "Person", "name": "Jinwoo Kim"}, {"@type": "Person", "name": "Junsang Yu"}, {"@type": "Person", "name": "Seon Joo Kim"}], "publisher": {"@type": "Organization", "name": "CVPR"}, "sameAs": "https://arxiv.org/abs/2402.18277"}</script>
 <script>
-// before the first paint: light or dark as chosen here before, else as the device asks
+// before the first paint: the mode chosen here before (light, dark or system) and the theme it comes to
 {
-  const m = localStorage.getItem('theme');
-  document.documentElement.dataset.theme = m === 'light' || m === 'dark' ? m : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const s = localStorage.getItem('theme'), m = s === 'light' || s === 'dark' ? s : 'system', r = document.documentElement;
+  r.dataset.mode = m; r.dataset.theme = m === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : m;
 }
 </script>
 </head>
@@ -47,7 +47,7 @@
     </div>
     <a href="../../gallery/">Gallery 📷</a>
   </div></nav>
-  <button type="button" class="theme" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="tm"><rect width="24" height="24" fill="#fff"/><circle class="cut" cx="17.5" cy="6.5" r="7" fill="#000"/></mask><g mask="url(#tm)"><circle class="orb" cx="12" cy="12" r="5"/></g><path class="rays" d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></svg></button>
+  <button type="button" class="theme" id="theme" aria-label="Colour mode"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="tm"><rect width="24" height="24" fill="#fff"/><circle class="cut" cx="17.5" cy="6.5" r="7" fill="#000"/><rect class="half" x="12" width="12" height="24" fill="#000"/></mask><circle class="ring" cx="12" cy="12" r="8.6"/><g mask="url(#tm)"><circle class="orb" cx="12" cy="12" r="5"/></g><path class="rays" d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></svg></button>
   <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
 </header>
 

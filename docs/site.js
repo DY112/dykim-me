@@ -1,20 +1,21 @@
-// light or dark: one button. The new colours open in a circle from it. Until it is pressed the page follows the device.
+// colour mode: one button that goes round system, light, dark. When the theme changes, the new colours open in a circle from it.
 {
   const r = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)'), b = document.getElementById('theme');
-  const set = (t) => { r.dataset.theme = t; b.setAttribute('aria-pressed', t === 'dark'); };
-  const go = (t, x, y) => {
-    if (t === r.dataset.theme) return;
-    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return set(t);
+  const NEXT = { system: 'light', light: 'dark', dark: 'system' }, SAY = { system: 'follows this device', light: 'light', dark: 'dark' };
+  const theme = (m) => (m === 'system' ? (dark.matches ? 'dark' : 'light') : m);
+  const set = (m) => { r.dataset.mode = m; r.dataset.theme = theme(m); b.setAttribute('aria-label', `Colour mode: ${SAY[m]}. Press for ${SAY[NEXT[m]]}.`); };
+  const go = (m, x, y) => {
+    if (theme(m) === r.dataset.theme || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return set(m);
     r.style.setProperty('--vx', x + 'px'); r.style.setProperty('--vy', y + 'px');
     r.style.setProperty('--vr', Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 'px');
-    document.startViewTransition(() => set(t));
+    document.startViewTransition(() => set(m));
   };
   b.addEventListener('click', () => {
-    const q = b.getBoundingClientRect(), t = r.dataset.theme === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('theme', t); go(t, q.left + q.width / 2, q.top + q.height / 2);
+    const q = b.getBoundingClientRect(), m = NEXT[r.dataset.mode];
+    localStorage.setItem('theme', m); go(m, q.left + q.width / 2, q.top + q.height / 2);
   });
-  dark.addEventListener('change', () => { if (!/^(light|dark)$/.test(localStorage.getItem('theme'))) go(dark.matches ? 'dark' : 'light', innerWidth / 2, 0); });
-  set(r.dataset.theme);
+  dark.addEventListener('change', () => { if (r.dataset.mode === 'system') go('system', innerWidth / 2, 0); });
+  set(r.dataset.mode);
 }
 // phones: the three lines open the menu under the bar and turn into a cross
 {
