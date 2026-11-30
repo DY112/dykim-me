@@ -73,13 +73,26 @@ TAIL = '''</main>
 '''
 
 PERSON = {
-    '@type': 'Person', '@id': SITE + '/#me', 'name': ME, 'alternateName': 'Dongyoung Kim', 'url': SITE + '/',
+    '@type': 'Person', '@id': SITE + '/#me', 'name': ME, 'alternateName': ['Dongyoung Kim', 'Dong Young Kim', 'Dong-Young Kim'], 'url': SITE + '/',
     'image': SITE + '/img/og/home.jpg', 'jobTitle': 'Senior Research Scientist',
     'worksFor': {'@type': 'Organization', 'name': 'Samsung AI Center, Toronto', 'url': 'https://research.samsung.com/aicenter_toronto'},
     'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'Yonsei University'},
-    'knowsAbout': ['Computational photography', 'Color constancy', 'White balance', 'Camera raw image generation', 'Deep learning'],
+    'knowsAbout': ['Computational photography', 'Color constancy', 'White balance', 'Multi-illuminant white balance', 'Camera raw image generation', 'Reverse ISP', 'Image signal processor', 'Image quality assessment', 'Vision-language models', 'Deep learning'],
     'sameAs': ['https://scholar.google.co.kr/citations?user=7LmyboQAAAAJ', 'https://github.com/DY112', 'https://www.linkedin.com/in/dykim95/', 'https://x.com/dongyong0112'],
 }
+
+
+# every paper on the home page, for search engines: title, venue, year, where it can be read
+PAPERS = [
+    ('RawGen: Learning Camera Raw Image Generation', 'ECCV', 2026, 'https://arxiv.org/abs/2604.00093'),
+    ('LIIFusion: Coarse-to-fine Framework for Generative MEF via Implicit Neural Representation', 'ECCV', 2026, 'https://arxiv.org/abs/2607.17611'),
+    ('CCMNet: Leveraging Calibrated Color Correction Matrices for Cross-Camera Color Constancy', 'ICCV', 2025, SITE + '/projects/ccmnet/'),
+    ('ORIDa: Object-centric Real-world Image Composition Dataset', 'CVPR', 2025, 'https://arxiv.org/abs/2506.08964'),
+    ('ATTIQA: Generalizable Image Quality Feature Extractor using Attribute-aware Pretraining', 'ACCV', 2024, 'https://arxiv.org/abs/2406.01020'),
+    ('Attentive Illumination Decomposition Model for Multi-Illuminant White Balancing', 'CVPR', 2024, SITE + '/projects/aid/'),
+    ('Large Scale Multi-Illuminant (LSMI) Dataset for Developing White Balance Algorithm Under Mixed Illumination', 'ICCV', 2021, SITE + '/projects/lsmi/'),
+]
+WORKS = [{'@type': 'ScholarlyArticle', 'headline': n, 'name': n, 'datePublished': str(y), 'url': u, 'author': {'@id': SITE + '/#me'}, 'publisher': {'@type': 'Organization', 'name': v}} for n, v, y, u in PAPERS]
 
 
 def paper(name, venue, year, authors, same):
@@ -90,10 +103,10 @@ def paper(name, venue, year, authors, same):
 # path under the site, source body, title, description, picture for link previews, structured data, which bar entry is current
 PAGES = [
     ('', 'home', f'{ME} | Senior Research Scientist, Samsung AI Center Toronto',
-     'DongYoung Kim is a Senior Research Scientist at Samsung AI Center, Toronto, working on computational photography with deep learning: RawGen, CCMNet, AID, LSMI and other publications, experience and awards.',
+     'DongYoung Kim, Senior Research Scientist at Samsung AI Center, Toronto. Computational photography with deep learning: white balance, color constancy and camera raw image generation.',
      'img/og/home.jpg', {'@context': 'https://schema.org', '@graph': [
          {'@type': 'WebSite', '@id': SITE + '/#site', 'url': SITE + '/', 'name': ME, 'author': {'@id': SITE + '/#me'}},
-         {'@type': 'ProfilePage', 'url': SITE + '/', 'name': ME, 'mainEntity': {'@id': SITE + '/#me'}}, PERSON]}, 'home'),
+         {'@type': 'ProfilePage', 'url': SITE + '/', 'name': ME, 'mainEntity': {'@id': SITE + '/#me'}}, PERSON, *WORKS]}, 'home'),
     ('projects/lsmi/', 'lsmi', 'LSMI: Large Scale Multi-Illuminant Dataset (ICCV 2021) | ' + ME,
      'LSMI is a dataset of 7,486 images of more than 2,700 scenes lit by two or three illuminants, with pixel-wise ground truth illumination, for multi-illuminant white balance. ICCV 2021.',
      'img/og/lsmi.jpg', paper('Large Scale Multi-Illuminant (LSMI) Dataset for Developing White Balance Algorithm Under Mixed Illumination', 'ICCV', 2021,
