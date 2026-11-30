@@ -24,17 +24,17 @@
 <link rel="stylesheet" href="../../style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Large Scale Multi-Illuminant (LSMI) Dataset for Developing White Balance Algorithm Under Mixed Illumination", "name": "Large Scale Multi-Illuminant (LSMI) Dataset for Developing White Balance Algorithm Under Mixed Illumination", "datePublished": "2021", "author": [{"@type": "Person", "name": "Dongyoung Kim"}, {"@type": "Person", "name": "Jinwoo Kim"}, {"@type": "Person", "name": "Seonghyeon Nam"}, {"@type": "Person", "name": "Dongwoo Lee"}, {"@type": "Person", "name": "Yeonkyung Lee"}, {"@type": "Person", "name": "Nahyup Kang"}, {"@type": "Person", "name": "Hyong-Euk Lee"}, {"@type": "Person", "name": "ByungIn Yoo"}, {"@type": "Person", "name": "Jae-Joon Han"}, {"@type": "Person", "name": "Seon Joo Kim"}], "publisher": {"@type": "Organization", "name": "ICCV"}, "sameAs": "https://openaccess.thecvf.com/content/ICCV2021/html/Kim_Large_Scale_Multi-Illuminant_LSMI_Dataset_for_Developing_White_Balance_Algorithm_ICCV_2021_paper.html"}</script>
 <script>
-// before the first paint: the visitor's choice here (light, dark or system), and the theme it comes to
+// before the first paint: light or dark as chosen here before, else as the device asks
 {
-  const m = localStorage.getItem('theme') || 'system', r = document.documentElement;
-  r.dataset.mode = m; r.dataset.theme = m === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : m;
+  const m = localStorage.getItem('theme');
+  document.documentElement.dataset.theme = m === 'light' || m === 'dark' ? m : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 }
 </script>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="../../"><img src="../../img/logo.gif" alt="" width="40" height="40">DongYoung Kim</a>
-  <nav aria-label="Site">
+  <nav aria-label="Site" id="nav"><div class="navin">
     <a href="../../">Home</a>
     <div class="drop">
       <button type="button" aria-haspopup="true" class="here">Projects 🔍<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></button>
@@ -46,12 +46,9 @@
       </ul>
     </div>
     <a href="../../gallery/">Gallery 📷</a>
-    <div class="mode" role="group" aria-label="Colour mode">
-      <button type="button" data-set="light" aria-label="Light" aria-pressed="false"><svg class="g-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path class="rays" d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
-      <button type="button" data-set="system" aria-label="Match this device" aria-pressed="false"><svg class="g-sys" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path class="stand" d="M9 20h6M12 16v4"/></svg></button>
-      <button type="button" data-set="dark" aria-label="Dark" aria-pressed="false"><svg class="g-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path class="star" d="M17 4.2v2.6M15.7 5.5h2.6"/></svg></button>
-    </div>
-  </nav>
+  </div></nav>
+  <button type="button" class="theme" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="tm"><rect width="24" height="24" fill="#fff"/><circle class="cut" cx="17.5" cy="6.5" r="7" fill="#000"/></mask><g mask="url(#tm)"><circle class="orb" cx="12" cy="12" r="5"/></g><path class="rays" d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></svg></button>
+  <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
 </header>
 
 <main>

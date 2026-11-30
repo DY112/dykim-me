@@ -3,7 +3,7 @@
 :root { color-scheme: light; --bg: #fff; --ink: #000; --strong: #000; --ink-2: #434343; --nav: #1c1c1c; --link: #2b63c0; --head: #073763; --line: #d9d9d9; --rule: #666; --won: #c00; --chip: rgb(0 0 0 / 0.055); --chip-2: rgb(43 99 192 / 0.13); --lift: 0 1px 2px rgb(0 0 0 / 0.08), 0 8px 24px rgb(0 0 0 / 0.1); }
 :root[data-theme="dark"] { color-scheme: dark; --bg: #121417; --ink: #d9dde2; --strong: #f3f4f6; --ink-2: #a9b0b9; --nav: #e4e7eb; --link: #8ab4f8; --head: #a9cdf2; --line: #363b42; --rule: #8b9199; --won: #ff7b72; --chip: rgb(255 255 255 / 0.08); --chip-2: rgb(138 180 248 / 0.18); --lift: 0 1px 2px rgb(0 0 0 / 0.5), 0 10px 28px rgb(0 0 0 / 0.5); }
 * { box-sizing: border-box; }
-html { scroll-padding-top: 4rem; }
+html { scroll-padding-top: 4rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 400 16px/24px Lato, sans-serif; }
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
 h1, h3, b { color: var(--strong); }   /* in dark, names and titles are a step brighter than the running text */
@@ -16,17 +16,18 @@ button, .links a { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
 /* the bar: the page shows through it, blurred; a hairline appears under it once the page has moved */
-.top { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; height: 56px; padding: 0 20px 0 28px; background: color-mix(in srgb, var(--bg) 76%, transparent); backdrop-filter: saturate(1.5) blur(14px); -webkit-backdrop-filter: saturate(1.5) blur(14px); border-bottom: 1px solid transparent; color: var(--nav); animation: hairline linear both; animation-timeline: scroll(); animation-range: 0 64px; }
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; height: 56px; padding: 0 20px 0 28px; background: color-mix(in srgb, var(--bg) 76%, transparent); backdrop-filter: saturate(1.5) blur(14px); -webkit-backdrop-filter: saturate(1.5) blur(14px); border-bottom: 1px solid transparent; color: var(--nav); animation: hairline linear both; animation-timeline: scroll(); animation-range: 0 64px; }
 @keyframes hairline { to { border-bottom-color: var(--line); } }
 .top a, .top button { color: inherit; font: 400 16px/23px Lato, sans-serif; white-space: nowrap; }
 .top a:hover { text-decoration: none; }
 .brand { display: flex; align-items: center; gap: 14px; font-size: 20px !important; }
 .brand img { width: 40px; height: 40px; object-fit: contain; transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1); }
 .brand:hover img { transform: rotate(-6deg) scale(1.06); }
-.top nav { display: flex; align-items: center; gap: 2px; }
+.top nav { margin-left: auto; }
+.navin { display: flex; align-items: center; gap: 2px; }
 /* each entry is a soft pill: filled for the page you are on, filling under the pointer */
-.top nav > a, .drop > button { display: flex; align-items: center; gap: 2px; padding: 6px 13px; border: 0; border-radius: 999px; background: none; cursor: pointer; transition: background-color 0.2s ease; }
-.top nav > a:hover, .drop:hover > button, .drop:focus-within > button { background: var(--chip); }
+.navin > a, .drop > button { display: flex; align-items: center; gap: 2px; padding: 6px 13px; border: 0; border-radius: 999px; background: none; cursor: pointer; transition: background-color 0.2s ease; }
+.navin > a:hover, .drop:hover > button, .drop:focus-within > button { background: var(--chip); }
 .top [aria-current] { background: var(--chip); font-weight: 700; }
 .drop { position: relative; }
 .drop svg { width: 20px; height: 20px; margin-right: -6px; fill: currentColor; transition: transform 0.25s ease; }
@@ -36,30 +37,25 @@ button, .links a { -webkit-tap-highlight-color: transparent; }
 .drop:hover ul, .drop:focus-within ul { opacity: 1; visibility: visible; transform: none; }
 .drop li a { display: block; padding: 7px 12px; border-radius: 9px; transition: background-color 0.15s ease; }
 .drop li a:hover { background: var(--chip); }
-/* colour mode: three small buttons in one pill; the lighter disc slides to the one in force */
-.mode { position: relative; display: flex; margin-left: 10px; padding: 3px; border-radius: 999px; background: var(--chip); }
-.mode::before { content: ""; position: absolute; top: 3px; left: 3px; width: 28px; height: 28px; border-radius: 50%; background: var(--bg); box-shadow: 0 1px 3px rgb(0 0 0 / 0.18); transition: transform 0.35s cubic-bezier(0.3, 1.3, 0.5, 1); }
-[data-mode="system"] .mode::before { transform: translateX(28px); }
-[data-mode="dark"] .mode::before { transform: translateX(56px); }
-.mode button { position: relative; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; opacity: 0.55; transition: opacity 0.2s ease; }
-.mode button:hover, .mode [aria-pressed="true"] { opacity: 1; }
-.mode svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
-.mode svg * { transform-box: fill-box; transform-origin: center; }
-/* the glyphs move: under the pointer a little, and once more as each one is chosen */
-.g-sun .rays { transform-box: view-box; transition: transform 0.5s cubic-bezier(0.3, 1.3, 0.5, 1); }
-.mode button:hover .g-sun .rays { transform: rotate(45deg); }
-.g-moon { transition: transform 0.5s cubic-bezier(0.3, 1.3, 0.5, 1); }
-.mode button:hover .g-moon { transform: rotate(-18deg); }
-.g-moon .star { transform: scale(0); transition: transform 0.3s ease; }
-.mode button:hover .g-moon .star, .mode [aria-pressed="true"] .g-moon .star { transform: none; }
-.g-sys .stand { transition: transform 0.3s ease; }
-.mode button:hover .g-sys .stand { transform: translateY(1px); }
-.mode [aria-pressed="true"] .g-sun { animation: sunrise 0.6s cubic-bezier(0.3, 1.3, 0.5, 1); }
-.mode [aria-pressed="true"] .g-moon { animation: moonrise 0.6s cubic-bezier(0.3, 1.3, 0.5, 1); }
-.mode [aria-pressed="true"] .g-sys rect { animation: wake 0.6s ease; }
-@keyframes sunrise { from { transform: rotate(-90deg) scale(0.5); } }
-@keyframes moonrise { from { transform: rotate(70deg) scale(0.5); } }
-@keyframes wake { 0% { stroke-dasharray: 0 60; } 100% { stroke-dasharray: 60 0; } }
+/* light or dark: one round button; the sun closes into a moon */
+.theme { flex: none; display: grid; place-items: center; width: 34px; height: 34px; margin-left: 10px; padding: 0; border: 0; border-radius: 50%; background: var(--chip); color: inherit; cursor: pointer; transition: background-color 0.2s ease; }
+.theme:hover { background: var(--chip-2); }
+.theme svg { width: 18px; height: 18px; overflow: visible; transition: transform 0.6s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.theme .orb { fill: currentColor; }
+.theme .rays { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.theme .orb, .theme .cut, .theme .rays { transform-box: view-box; transform-origin: 12px 12px; transition: transform 0.55s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.25s ease; }
+.theme .cut { transform: translate(14px, -12px); }
+[data-theme="dark"] .theme svg { transform: rotate(-20deg); }
+[data-theme="dark"] .theme .orb { transform: scale(1.75); }
+[data-theme="dark"] .theme .cut { transform: none; }
+[data-theme="dark"] .theme .rays { transform: rotate(-60deg) scale(0.3); opacity: 0; }
+/* the menu button, phones only: three lines that turn into a cross */
+.burger { display: none; flex: none; position: relative; width: 38px; height: 38px; margin-left: 4px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.burger i { position: absolute; left: 10px; width: 18px; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease; }
+.burger i:nth-child(1) { top: 12px; } .burger i:nth-child(2) { top: 18px; } .burger i:nth-child(3) { top: 24px; }
+.open .burger i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.open .burger i:nth-child(2) { transform: scaleX(0); opacity: 0; }
+.open .burger i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 /* changing theme: the new colours open in a circle from the button (index.html sets where and how far) */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { animation: open 0.65s cubic-bezier(0.4, 0, 0.2, 1); }
@@ -197,11 +193,24 @@ main a.ext:hover { background: var(--chip-2); }
 .shots img { flex: var(--r) 1 0; min-width: 0; width: 0; height: auto; border-radius: 8px; }
 
 @media (max-width: 47.99rem) {
-  .top { height: auto; flex-wrap: wrap; gap: 2px 16px; padding: 8px 16px; }
-  .top nav { flex: 1 0 100%; }
-  .brand { gap: 10px; }
-  .top nav { margin-left: -13px; }
-  .mode { margin-left: auto; }
+  /* the bar: name, theme button and menu button on one line; the menu opens beneath them */
+  .top { height: auto; min-height: 56px; flex-wrap: wrap; padding: 0 12px 0 16px; }
+  .top.open { border-bottom-color: var(--line); }
+  .brand { gap: 10px; height: 56px; margin-right: auto; }
+  .burger { display: block; }
+  .top nav { flex: 1 0 100%; order: 3; display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.38s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0.38s; }
+  .top.open nav { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+  .navin { min-height: 0; overflow: hidden; flex-direction: column; align-items: stretch; gap: 2px; }
+  .navin > :last-child { margin-bottom: 12px; }
+  .navin > a, .drop > button { width: 100%; padding: 10px 14px; border-radius: 12px; font-size: 17px; text-align: left; }
+  .drop > button { cursor: default; background: none !important; }
+  .drop svg { display: none; }
+  .drop ul { position: static; min-width: 0; margin: 0 0 2px 14px; padding: 0 0 0 8px; border: 0; border-left: 1px solid var(--line); border-radius: 0; box-shadow: none; opacity: 1; visibility: inherit; transform: none; transition: none; background: none; }
+  .drop ul::before { content: none; }
+  .drop li a { padding: 9px 12px; }
+  main { width: calc(100% - 40px); }
+  h2 { font-size: 24px; }
+  .exp .when { display: block; margin-left: 0; }
   .row { display: block; }
   .row > .txt { padding-left: 0; }
   .intro .pic { max-width: 220px; margin: 0 auto; padding: 0; }
@@ -216,6 +225,16 @@ main a.ext:hover { background: var(--chip-2); }
   .shots { gap: 8px; margin-top: 8px; }
 }
 /* arriving: the portrait and the lines beside it come up once, one after another */
+/* fingers: the small links get room to be pressed */
+@media (pointer: coarse) {
+  .links { gap: 8px; }
+  .links a { padding: 7px 14px 8px 11px; font-size: 14px; }
+  .social { gap: 12px; }
+  .social a { width: 42px; height: 42px; }
+  .social svg { width: 20px; height: 20px; }
+  main a.ext { padding: 6px; vertical-align: -7px; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .intro .pic, .intro .txt > * { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   .intro .txt > :nth-child(2) { animation-delay: 0.06s; } .intro .txt > :nth-child(3) { animation-delay: 0.1s; } .intro .txt > :nth-child(4) { animation-delay: 0.14s; }

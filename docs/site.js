@@ -1,20 +1,28 @@
-// colour mode: light, dark, or whatever the device asks for. The new colours open in a circle from the button pressed.
+// light or dark: one button. The new colours open in a circle from it. Until it is pressed the page follows the device.
 {
-  const r = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)'), btns = document.querySelectorAll('.mode button');
-  const theme = (m) => (m === 'system' ? (dark.matches ? 'dark' : 'light') : m);
-  const mark = () => btns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.set === r.dataset.mode));
-  const apply = (m) => { r.dataset.mode = m; r.dataset.theme = theme(m); mark(); };
-  const go = (m, x, y) => {
-    if (theme(m) === r.dataset.theme || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply(m);
+  const r = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)'), b = document.getElementById('theme');
+  const set = (t) => { r.dataset.theme = t; b.setAttribute('aria-pressed', t === 'dark'); };
+  const go = (t, x, y) => {
+    if (t === r.dataset.theme) return;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return set(t);
     r.style.setProperty('--vx', x + 'px'); r.style.setProperty('--vy', y + 'px');
     r.style.setProperty('--vr', Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 'px');
-    document.startViewTransition(() => apply(m));
+    document.startViewTransition(() => set(t));
   };
-  btns.forEach((b) => b.addEventListener('click', () => {
-    const q = b.getBoundingClientRect(); localStorage.setItem('theme', b.dataset.set); go(b.dataset.set, q.left + q.width / 2, q.top + q.height / 2);
-  }));
-  dark.addEventListener('change', () => { if (r.dataset.mode === 'system') go('system', innerWidth / 2, 0); });
-  mark();
+  b.addEventListener('click', () => {
+    const q = b.getBoundingClientRect(), t = r.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', t); go(t, q.left + q.width / 2, q.top + q.height / 2);
+  });
+  dark.addEventListener('change', () => { if (!/^(light|dark)$/.test(localStorage.getItem('theme'))) go(dark.matches ? 'dark' : 'light', innerWidth / 2, 0); });
+  set(r.dataset.theme);
+}
+// phones: the three lines open the menu under the bar and turn into a cross
+{
+  const top = document.querySelector('.top'), b = document.getElementById('burger');
+  const open = (on) => { top.classList.toggle('open', on); b.setAttribute('aria-expanded', on); b.setAttribute('aria-label', on ? 'Close menu' : 'Menu'); };
+  b.addEventListener('click', () => open(!top.classList.contains('open')));
+  document.getElementById('nav').addEventListener('click', (e) => { if (e.target.closest('a')) open(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false); });
 }
 // each paper link gets its glyph in front of the word; the part marked mv is the one that moves under the pointer
 {
