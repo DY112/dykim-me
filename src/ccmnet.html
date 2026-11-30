@@ -7,8 +7,8 @@
     <p class="links"><a href="https://arxiv.org/abs/2504.07959">Paper</a><a href="https://github.com/DY112/CCMNet">Code</a><a href="https://drive.google.com/file/d/1DaS3jnCcPSOUzq5ggrRDED-eM0fsYG3b/view?usp=sharing">Poster</a></p>
   </header>
   <section>
-    <iframe class="video" src="https://www.youtube-nocookie.com/embed/HDq8XtVVFLI" title="CCMNet: Leveraging Calibrated Color Correction Matrices for Cross-Camera Color Constancy" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    <figure class="fig"><img src="{R}img/ccmnet/teaser.png" alt="An input raw image, C5 results with different additional images, our result and the ground truth, beside the guidance CCMNet takes from camera CCMs" width="1280" height="316" loading="lazy"></figure>
+    <a class="video" href="https://www.youtube.com/watch?v=HDq8XtVVFLI" data-yt="HDq8XtVVFLI" aria-label="Play the video: CCMNet: Leveraging Calibrated Color Correction Matrices for Cross-Camera Color Constancy"><img src="{R}img/ccmnet/video.webp" alt="" width="1280" height="720"><i></i></a>
+    <figure class="fig"><img src="{R}img/ccmnet/teaser.webp" alt="An input raw image, C5 results with different additional images, our result and the ground truth, beside the guidance CCMNet takes from camera CCMs" width="1280" height="316" loading="lazy"></figure>
   </section>
   <section>
     <h2>Abstract</h2>
@@ -16,11 +16,11 @@
   </section>
   <section>
     <h2>Method</h2>
-    <figure class="fig"><img src="{R}img/ccmnet/method.png" alt="The CCMNet architecture and how the camera fingerprint embedding is encoded" width="1280" height="491" loading="lazy"><figcaption><b>Overview of the CCMNet architecture.</b> <b>(A)</b> Based on CCC and C5, CCMNet includes a network f that generates filters and bias from the uv-histograms of the input image. To process query images from diverse camera domains with varying spectral sensitivities, CCMNet uses a camera fingerprint embedding (CFE) as guidance. <b>(B)</b> The CFE for three example cameras (A, B, V)—two real (A, B) and one imaginary (V)—is constructed by mapping predefined illuminants (2500K–7500K along the Planckian locus) from the CIE XYZ space to each camera’s native raw RGB space using calibrated CCMs. These values are converted into a 64 × 64 histogram and encoded into a 1D vector via a lightweight encoder.</figcaption></figure>
+    <figure class="fig"><img src="{R}img/ccmnet/method.webp" alt="The CCMNet architecture and how the camera fingerprint embedding is encoded" width="1280" height="491" loading="lazy"><figcaption><b>Overview of the CCMNet architecture.</b> <b>(A)</b> Based on CCC and C5, CCMNet includes a network f that generates filters and bias from the uv-histograms of the input image. To process query images from diverse camera domains with varying spectral sensitivities, CCMNet uses a camera fingerprint embedding (CFE) as guidance. <b>(B)</b> The CFE for three example cameras (A, B, V)—two real (A, B) and one imaginary (V)—is constructed by mapping predefined illuminants (2500K–7500K along the Planckian locus) from the CIE XYZ space to each camera’s native raw RGB space using calibrated CCMs. These values are converted into a 64 × 64 histogram and encoded into a 1D vector via a lightweight encoder.</figcaption></figure>
   </section>
   <section>
     <h2>Results</h2>
-    <figure class="fig"><img src="{R}img/ccmnet/results.png" alt="Four scenes: the input raw image, C5 results with different additional images, CCMNet and the ground truth" width="1280" height="718" loading="lazy"><figcaption><b>Qualitative results of CCMNet.</b> Our model has not been exposed to any images or CCMs from the cameras shown in the figure during training.</figcaption></figure>
+    <figure class="fig"><img src="{R}img/ccmnet/results.webp" alt="Four scenes: the input raw image, C5 results with different additional images, CCMNet and the ground truth" width="1280" height="718" loading="lazy"><figcaption><b>Qualitative results of CCMNet.</b> Our model has not been exposed to any images or CCMs from the cameras shown in the figure during training.</figcaption></figure>
     <ul class="notes"><li>More visual results will be released soon. <b>Stay tuned!</b></li></ul>
   </section>
   <section>

@@ -12,7 +12,7 @@
   </section>
   <section>
     <h2>Method</h2>
-    <figure class="fig"><img src="{R}img/aid/method.png" alt="The AID model: an encoder, iterative slot attention, and per-slot chromaticities and weight maps that are fused into the mixed illumination map" width="1280" height="753" loading="lazy"></figure>
+    <figure class="fig"><img src="{R}img/aid/method.webp" alt="The AID model: an encoder, iterative slot attention, and per-slot chromaticities and weight maps that are fused into the mixed illumination map" width="1280" height="753" loading="lazy"></figure>
   </section>
   <section>
     <h2>Centroid-Matching Loss</h2>
@@ -22,8 +22,8 @@
       <li>Without this loss, all slots would be activated and intervene in the prediction</li>
       <li>But with the introduction of the centroid matching loss, the correct slots are activated appropriately and the rest are deactivated</li>
     </ul>
-    <figure class="fig"><img src="{R}img/aid/loss.png" alt="The three steps of the loss: K-means clustering, centroid matching, and the loss computed on matching indices" width="1280" height="291" loading="lazy"></figure>
-    <figure class="fig"><img src="{R}img/aid/slots.png" alt="Slots without and with the matching loss, each beside the predicted illumination map and the ground truth" width="1280" height="1094" loading="lazy"></figure>
+    <figure class="fig"><img src="{R}img/aid/loss.webp" alt="The three steps of the loss: K-means clustering, centroid matching, and the loss computed on matching indices" width="1280" height="291" loading="lazy"></figure>
+    <figure class="fig"><img src="{R}img/aid/slots.webp" alt="Slots without and with the matching loss, each beside the predicted illumination map and the ground truth" width="1280" height="1094" loading="lazy"></figure>
   </section>
   <section>
     <h2>Multi-Illuminant Chromaticity Manipulation Demo</h2>
@@ -32,8 +32,8 @@
       <li>Our model predicts the chromaticity and weight map for each light source</li>
       <li>You can control the chromaticity of each light source using a fully decomposed illumination map</li>
     </ul>
-    <iframe class="video" src="https://www.youtube-nocookie.com/embed/f2yNsVVS2h0" title="Demo: Attentive Illumination Decomposition for Multi-Illuminant WB" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    <figure class="fig"><img src="{R}img/aid/demo.png" alt="Two scenes shown as input, decomposition, white balance per illuminant, full white balance and illuminant manipulation" width="1280" height="466" loading="lazy"></figure>
+    <a class="video" href="https://www.youtube.com/watch?v=f2yNsVVS2h0" data-yt="f2yNsVVS2h0" aria-label="Play the video: Demo: Attentive Illumination Decomposition for Multi-Illuminant WB"><img src="{R}img/aid/video.webp" alt="" width="1280" height="720" loading="lazy"><i></i></a>
+    <figure class="fig"><img src="{R}img/aid/demo.webp" alt="Two scenes shown as input, decomposition, white balance per illuminant, full white balance and illuminant manipulation" width="1280" height="466" loading="lazy"></figure>
   </section>
   <section>
     <h2>BibTeX</h2>

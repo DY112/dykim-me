@@ -32,9 +32,8 @@ HEAD = '''<!doctype html>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1c20" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{R}img/logo.gif">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="{R}fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{R}fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{R}style.css">
 <script type="application/ld+json">{ld}</script>
 <script>
@@ -75,7 +74,7 @@ TAIL = '''</main>
 
 PERSON = {
     '@type': 'Person', '@id': SITE + '/#me', 'name': ME, 'alternateName': 'Dongyoung Kim', 'url': SITE + '/',
-    'image': SITE + '/img/profile.png', 'jobTitle': 'Senior Research Scientist',
+    'image': SITE + '/img/og/home.jpg', 'jobTitle': 'Senior Research Scientist',
     'worksFor': {'@type': 'Organization', 'name': 'Samsung AI Center, Toronto', 'url': 'https://research.samsung.com/aicenter_toronto'},
     'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'Yonsei University'},
     'knowsAbout': ['Computational photography', 'Color constancy', 'White balance', 'Camera raw image generation', 'Deep learning'],
@@ -92,24 +91,24 @@ def paper(name, venue, year, authors, same):
 PAGES = [
     ('', 'home', f'{ME} | Senior Research Scientist, Samsung AI Center Toronto',
      'DongYoung Kim is a Senior Research Scientist at Samsung AI Center, Toronto, working on computational photography with deep learning: RawGen, CCMNet, AID, LSMI and other publications, experience and awards.',
-     'img/profile.png', {'@context': 'https://schema.org', '@graph': [
+     'img/og/home.jpg', {'@context': 'https://schema.org', '@graph': [
          {'@type': 'WebSite', '@id': SITE + '/#site', 'url': SITE + '/', 'name': ME, 'author': {'@id': SITE + '/#me'}},
          {'@type': 'ProfilePage', 'url': SITE + '/', 'name': ME, 'mainEntity': {'@id': SITE + '/#me'}}, PERSON]}, 'home'),
     ('projects/lsmi/', 'lsmi', 'LSMI: Large Scale Multi-Illuminant Dataset (ICCV 2021) | ' + ME,
      'LSMI is a dataset of 7,486 images of more than 2,700 scenes lit by two or three illuminants, with pixel-wise ground truth illumination, for multi-illuminant white balance. ICCV 2021.',
-     'img/lsmi/teaser.png', paper('Large Scale Multi-Illuminant (LSMI) Dataset for Developing White Balance Algorithm Under Mixed Illumination', 'ICCV', 2021,
+     'img/og/lsmi.jpg', paper('Large Scale Multi-Illuminant (LSMI) Dataset for Developing White Balance Algorithm Under Mixed Illumination', 'ICCV', 2021,
                                   ['Dongyoung Kim', 'Jinwoo Kim', 'Seonghyeon Nam', 'Dongwoo Lee', 'Yeonkyung Lee', 'Nahyup Kang', 'Hyong-Euk Lee', 'ByungIn Yoo', 'Jae-Joon Han', 'Seon Joo Kim'],
                                   'https://openaccess.thecvf.com/content/ICCV2021/html/Kim_Large_Scale_Multi-Illuminant_LSMI_Dataset_for_Developing_White_Balance_Algorithm_ICCV_2021_paper.html'), 'proj'),
     ('projects/aid/', 'aid', 'AID: Attentive Illumination Decomposition for Multi-Illuminant White Balancing (CVPR 2024) | ' + ME,
      'AID is a white balancing model built on slot attention: each slot stands for one illuminant, giving its chromaticity and weight map, which allows the lights in a photo to be edited one by one. CVPR 2024.',
-     'img/aid/method.png', paper('Attentive Illumination Decomposition Model for Multi-Illuminant White Balancing', 'CVPR', 2024,
+     'img/og/aid.jpg', paper('Attentive Illumination Decomposition Model for Multi-Illuminant White Balancing', 'CVPR', 2024,
                                  ['Dongyoung Kim', 'Jinwoo Kim', 'Junsang Yu', 'Seon Joo Kim'], 'https://arxiv.org/abs/2402.18277'), 'proj'),
     ('projects/ccmnet/', 'ccmnet', 'CCMNet: Calibrated Color Correction Matrices for Cross-Camera Color Constancy (ICCV 2025) | ' + ME,
      'CCMNet is a learning-based white balance method that works on cameras it was never trained on, using the color correction matrices already calibrated in each camera ISP. ICCV 2025.',
-     'img/ccmnet/teaser.png', paper('CCMNet: Leveraging Calibrated Color Correction Matrices for Cross-Camera Color Constancy', 'ICCV', 2025,
+     'img/og/ccmnet.jpg', paper('CCMNet: Leveraging Calibrated Color Correction Matrices for Cross-Camera Color Constancy', 'ICCV', 2025,
                                     ['Dongyoung Kim', 'Mahmoud Afifi', 'Dongyun Kim', 'Michael S. Brown', 'Seon Joo Kim'], 'https://arxiv.org/abs/2504.07959'), 'proj'),
     ('gallery/', 'gallery', 'Gallery | ' + ME, 'Photographs by DongYoung Kim: city skylines, bridges at night, forests and light trails.',
-     'img/gallery/01.jpg', {'@context': 'https://schema.org', '@type': 'ImageGallery', 'name': 'Gallery', 'url': SITE + '/gallery/', 'author': {'@id': SITE + '/#me'}}, 'gal'),
+     'img/og/gallery.jpg', {'@context': 'https://schema.org', '@type': 'ImageGallery', 'name': 'Gallery', 'url': SITE + '/gallery/', 'author': {'@id': SITE + '/#me'}}, 'gal'),
 ]
 
 CUR = ' aria-current="page"'

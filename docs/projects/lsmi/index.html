@@ -12,15 +12,14 @@
 <meta property="og:title" content="LSMI: Large Scale Multi-Illuminant Dataset (ICCV 2021) | DongYoung Kim">
 <meta property="og:description" content="LSMI is a dataset of 7,486 images of more than 2,700 scenes lit by two or three illuminants, with pixel-wise ground truth illumination, for multi-illuminant white balance. ICCV 2021.">
 <meta property="og:url" content="https://www.dykim.me/projects/lsmi/">
-<meta property="og:image" content="https://www.dykim.me/img/lsmi/teaser.png">
+<meta property="og:image" content="https://www.dykim.me/img/og/lsmi.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@dongyong0112">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1c20" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../img/logo.gif">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="../../fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Large Scale Multi-Illuminant (LSMI) Dataset for Developing White Balance Algorithm Under Mixed Illumination", "name": "Large Scale Multi-Illuminant (LSMI) Dataset for Developing White Balance Algorithm Under Mixed Illumination", "datePublished": "2021", "author": [{"@type": "Person", "name": "Dongyoung Kim"}, {"@type": "Person", "name": "Jinwoo Kim"}, {"@type": "Person", "name": "Seonghyeon Nam"}, {"@type": "Person", "name": "Dongwoo Lee"}, {"@type": "Person", "name": "Yeonkyung Lee"}, {"@type": "Person", "name": "Nahyup Kang"}, {"@type": "Person", "name": "Hyong-Euk Lee"}, {"@type": "Person", "name": "ByungIn Yoo"}, {"@type": "Person", "name": "Jae-Joon Han"}, {"@type": "Person", "name": "Seon Joo Kim"}], "publisher": {"@type": "Organization", "name": "ICCV"}, "sameAs": "https://openaccess.thecvf.com/content/ICCV2021/html/Kim_Large_Scale_Multi-Illuminant_LSMI_Dataset_for_Developing_White_Balance_Algorithm_ICCV_2021_paper.html"}</script>
 <script>
@@ -64,23 +63,23 @@
     <h2>Abstract</h2>
     <div class="split">
       <p><b><i>We introduce a Large Scale Multi-Illuminant (LSMI) Dataset that contains 7,486 images, captured with three different cameras on more than 2,700 scenes with two or three illuminants.</i></b> For each image in the dataset, the new dataset provides not only the pixel-wise ground truth illumination but also the chromaticity of each illuminant in the scene and the mixture ratio of illuminants per pixel. Images in our dataset are mostly captured with illuminants existing in the scene, and the ground truth illumination is computed by taking the difference between the images with different illumination combination. Therefore, our dataset captures natural composition in the real-world setting with wide field-of-view, providing more extensive dataset compared to existing datasets for multi-illumination white balance. As conventional single illuminant white balance algorithms cannot be directly applied, we also apply per-pixel DNN-based white balance algorithm and show its effectiveness against using patch-wise white balancing. We validate the benefits of our dataset through extensive analysis including a user-study, and expect the dataset to make meaningful contribution for future work in white balancing.</p>
-      <figure class="fig"><img src="../../img/lsmi/teaser.png" alt="Three scenes under mixed light, each beside its per-pixel illuminant map" width="1280" height="1449" loading="lazy"></figure>
+      <figure class="fig"><img src="../../img/lsmi/teaser.webp" alt="Three scenes under mixed light, each beside its per-pixel illuminant map" width="1280" height="1449" loading="lazy"></figure>
     </div>
   </section>
   <section>
     <h2>Capturing Environment</h2>
     <div class="pair">
-      <figure class="fig"><img src="../../img/lsmi/scene-2.gif" alt="A room photographed as its two lights are switched in turn" width="1280" height="719" loading="lazy"><figcaption>2-illuminant Scene</figcaption></figure>
-      <figure class="fig"><img src="../../img/lsmi/scene-3.gif" alt="A desk photographed as its three lights are switched in turn" width="1280" height="719" loading="lazy"><figcaption>3-illuminant Scene</figcaption></figure>
+      <figure class="fig"><video class="clip" src="../../img/lsmi/scene-2.mp4" poster="../../img/lsmi/scene-2-poster.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="A room photographed as its two lights are switched in turn"></video><figcaption>2-illuminant Scene</figcaption></figure>
+      <figure class="fig"><video class="clip" src="../../img/lsmi/scene-3.mp4" poster="../../img/lsmi/scene-3-poster.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="A desk photographed as its three lights are switched in turn"></video><figcaption>3-illuminant Scene</figcaption></figure>
     </div>
   </section>
   <section>
     <h2>Pixel-level GT Labeling Method</h2>
-    <figure class="fig"><img src="../../img/lsmi/labeling.png" alt="How the ground truth is made: one light is isolated by subtracting two shots, then the coefficient map and illumination map follow" width="1280" height="492" loading="lazy"></figure>
+    <figure class="fig"><img src="../../img/lsmi/labeling.webp" alt="How the ground truth is made: one light is isolated by subtracting two shots, then the coefficient map and illumination map follow" width="1280" height="492" loading="lazy"></figure>
   </section>
   <section>
     <h2>Samples</h2>
-    <figure class="fig"><img src="../../img/lsmi/samples.png" alt="Sample scenes: the original photo, its coefficient map and the white-balanced result" width="1280" height="822" loading="lazy"><figcaption>*Images are converted to sRGB after WB for visibility</figcaption></figure>
+    <figure class="fig"><img src="../../img/lsmi/samples.webp" alt="Sample scenes: the original photo, its coefficient map and the white-balanced result" width="1280" height="822" loading="lazy"><figcaption>*Images are converted to sRGB after WB for visibility</figcaption></figure>
   </section>
   <section>
     <h2>BibTeX</h2>

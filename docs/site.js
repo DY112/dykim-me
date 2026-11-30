@@ -41,3 +41,12 @@
     const g = G[a.textContent]; if (g) a.insertAdjacentHTML('afterbegin', `<svg class="${g[0]}" viewBox="0 0 24 24" aria-hidden="true">${g[1]}</svg>`);
   }
 }
+// films: YouTube is loaded only when the still is pressed; the short LSMI clips play while they are in view
+for (const a of document.querySelectorAll('a.video')) a.addEventListener('click', (e) => {
+  e.preventDefault();
+  a.outerHTML = `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1" title="${a.getAttribute('aria-label')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+});
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.25 });
+  document.querySelectorAll('video.clip').forEach((v) => io.observe(v));
+}

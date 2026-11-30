@@ -12,15 +12,14 @@
 <meta property="og:title" content="CCMNet: Calibrated Color Correction Matrices for Cross-Camera Color Constancy (ICCV 2025) | DongYoung Kim">
 <meta property="og:description" content="CCMNet is a learning-based white balance method that works on cameras it was never trained on, using the color correction matrices already calibrated in each camera ISP. ICCV 2025.">
 <meta property="og:url" content="https://www.dykim.me/projects/ccmnet/">
-<meta property="og:image" content="https://www.dykim.me/img/ccmnet/teaser.png">
+<meta property="og:image" content="https://www.dykim.me/img/og/ccmnet.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@dongyong0112">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1c20" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../img/logo.gif">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="../../fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "CCMNet: Leveraging Calibrated Color Correction Matrices for Cross-Camera Color Constancy", "name": "CCMNet: Leveraging Calibrated Color Correction Matrices for Cross-Camera Color Constancy", "datePublished": "2025", "author": [{"@type": "Person", "name": "Dongyoung Kim"}, {"@type": "Person", "name": "Mahmoud Afifi"}, {"@type": "Person", "name": "Dongyun Kim"}, {"@type": "Person", "name": "Michael S. Brown"}, {"@type": "Person", "name": "Seon Joo Kim"}], "publisher": {"@type": "Organization", "name": "ICCV"}, "sameAs": "https://arxiv.org/abs/2504.07959"}</script>
 <script>
@@ -61,8 +60,8 @@
     <p class="links"><a href="https://arxiv.org/abs/2504.07959">Paper</a><a href="https://github.com/DY112/CCMNet">Code</a><a href="https://drive.google.com/file/d/1DaS3jnCcPSOUzq5ggrRDED-eM0fsYG3b/view?usp=sharing">Poster</a></p>
   </header>
   <section>
-    <iframe class="video" src="https://www.youtube-nocookie.com/embed/HDq8XtVVFLI" title="CCMNet: Leveraging Calibrated Color Correction Matrices for Cross-Camera Color Constancy" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    <figure class="fig"><img src="../../img/ccmnet/teaser.png" alt="An input raw image, C5 results with different additional images, our result and the ground truth, beside the guidance CCMNet takes from camera CCMs" width="1280" height="316" loading="lazy"></figure>
+    <a class="video" href="https://www.youtube.com/watch?v=HDq8XtVVFLI" data-yt="HDq8XtVVFLI" aria-label="Play the video: CCMNet: Leveraging Calibrated Color Correction Matrices for Cross-Camera Color Constancy"><img src="../../img/ccmnet/video.webp" alt="" width="1280" height="720"><i></i></a>
+    <figure class="fig"><img src="../../img/ccmnet/teaser.webp" alt="An input raw image, C5 results with different additional images, our result and the ground truth, beside the guidance CCMNet takes from camera CCMs" width="1280" height="316" loading="lazy"></figure>
   </section>
   <section>
     <h2>Abstract</h2>
@@ -70,11 +69,11 @@
   </section>
   <section>
     <h2>Method</h2>
-    <figure class="fig"><img src="../../img/ccmnet/method.png" alt="The CCMNet architecture and how the camera fingerprint embedding is encoded" width="1280" height="491" loading="lazy"><figcaption><b>Overview of the CCMNet architecture.</b> <b>(A)</b> Based on CCC and C5, CCMNet includes a network f that generates filters and bias from the uv-histograms of the input image. To process query images from diverse camera domains with varying spectral sensitivities, CCMNet uses a camera fingerprint embedding (CFE) as guidance. <b>(B)</b> The CFE for three example cameras (A, B, V)—two real (A, B) and one imaginary (V)—is constructed by mapping predefined illuminants (2500K–7500K along the Planckian locus) from the CIE XYZ space to each camera’s native raw RGB space using calibrated CCMs. These values are converted into a 64 × 64 histogram and encoded into a 1D vector via a lightweight encoder.</figcaption></figure>
+    <figure class="fig"><img src="../../img/ccmnet/method.webp" alt="The CCMNet architecture and how the camera fingerprint embedding is encoded" width="1280" height="491" loading="lazy"><figcaption><b>Overview of the CCMNet architecture.</b> <b>(A)</b> Based on CCC and C5, CCMNet includes a network f that generates filters and bias from the uv-histograms of the input image. To process query images from diverse camera domains with varying spectral sensitivities, CCMNet uses a camera fingerprint embedding (CFE) as guidance. <b>(B)</b> The CFE for three example cameras (A, B, V)—two real (A, B) and one imaginary (V)—is constructed by mapping predefined illuminants (2500K–7500K along the Planckian locus) from the CIE XYZ space to each camera’s native raw RGB space using calibrated CCMs. These values are converted into a 64 × 64 histogram and encoded into a 1D vector via a lightweight encoder.</figcaption></figure>
   </section>
   <section>
     <h2>Results</h2>
-    <figure class="fig"><img src="../../img/ccmnet/results.png" alt="Four scenes: the input raw image, C5 results with different additional images, CCMNet and the ground truth" width="1280" height="718" loading="lazy"><figcaption><b>Qualitative results of CCMNet.</b> Our model has not been exposed to any images or CCMs from the cameras shown in the figure during training.</figcaption></figure>
+    <figure class="fig"><img src="../../img/ccmnet/results.webp" alt="Four scenes: the input raw image, C5 results with different additional images, CCMNet and the ground truth" width="1280" height="718" loading="lazy"><figcaption><b>Qualitative results of CCMNet.</b> Our model has not been exposed to any images or CCMs from the cameras shown in the figure during training.</figcaption></figure>
     <ul class="notes"><li>More visual results will be released soon. <b>Stay tuned!</b></li></ul>
   </section>
   <section>

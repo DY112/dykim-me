@@ -12,15 +12,14 @@
 <meta property="og:title" content="AID: Attentive Illumination Decomposition for Multi-Illuminant White Balancing (CVPR 2024) | DongYoung Kim">
 <meta property="og:description" content="AID is a white balancing model built on slot attention: each slot stands for one illuminant, giving its chromaticity and weight map, which allows the lights in a photo to be edited one by one. CVPR 2024.">
 <meta property="og:url" content="https://www.dykim.me/projects/aid/">
-<meta property="og:image" content="https://www.dykim.me/img/aid/method.png">
+<meta property="og:image" content="https://www.dykim.me/img/og/aid.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@dongyong0112">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1c20" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../img/logo.gif">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="../../fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Attentive Illumination Decomposition Model for Multi-Illuminant White Balancing", "name": "Attentive Illumination Decomposition Model for Multi-Illuminant White Balancing", "datePublished": "2024", "author": [{"@type": "Person", "name": "Dongyoung Kim"}, {"@type": "Person", "name": "Jinwoo Kim"}, {"@type": "Person", "name": "Junsang Yu"}, {"@type": "Person", "name": "Seon Joo Kim"}], "publisher": {"@type": "Organization", "name": "CVPR"}, "sameAs": "https://arxiv.org/abs/2402.18277"}</script>
 <script>
@@ -66,7 +65,7 @@
   </section>
   <section>
     <h2>Method</h2>
-    <figure class="fig"><img src="../../img/aid/method.png" alt="The AID model: an encoder, iterative slot attention, and per-slot chromaticities and weight maps that are fused into the mixed illumination map" width="1280" height="753" loading="lazy"></figure>
+    <figure class="fig"><img src="../../img/aid/method.webp" alt="The AID model: an encoder, iterative slot attention, and per-slot chromaticities and weight maps that are fused into the mixed illumination map" width="1280" height="753" loading="lazy"></figure>
   </section>
   <section>
     <h2>Centroid-Matching Loss</h2>
@@ -76,8 +75,8 @@
       <li>Without this loss, all slots would be activated and intervene in the prediction</li>
       <li>But with the introduction of the centroid matching loss, the correct slots are activated appropriately and the rest are deactivated</li>
     </ul>
-    <figure class="fig"><img src="../../img/aid/loss.png" alt="The three steps of the loss: K-means clustering, centroid matching, and the loss computed on matching indices" width="1280" height="291" loading="lazy"></figure>
-    <figure class="fig"><img src="../../img/aid/slots.png" alt="Slots without and with the matching loss, each beside the predicted illumination map and the ground truth" width="1280" height="1094" loading="lazy"></figure>
+    <figure class="fig"><img src="../../img/aid/loss.webp" alt="The three steps of the loss: K-means clustering, centroid matching, and the loss computed on matching indices" width="1280" height="291" loading="lazy"></figure>
+    <figure class="fig"><img src="../../img/aid/slots.webp" alt="Slots without and with the matching loss, each beside the predicted illumination map and the ground truth" width="1280" height="1094" loading="lazy"></figure>
   </section>
   <section>
     <h2>Multi-Illuminant Chromaticity Manipulation Demo</h2>
@@ -86,8 +85,8 @@
       <li>Our model predicts the chromaticity and weight map for each light source</li>
       <li>You can control the chromaticity of each light source using a fully decomposed illumination map</li>
     </ul>
-    <iframe class="video" src="https://www.youtube-nocookie.com/embed/f2yNsVVS2h0" title="Demo: Attentive Illumination Decomposition for Multi-Illuminant WB" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    <figure class="fig"><img src="../../img/aid/demo.png" alt="Two scenes shown as input, decomposition, white balance per illuminant, full white balance and illuminant manipulation" width="1280" height="466" loading="lazy"></figure>
+    <a class="video" href="https://www.youtube.com/watch?v=f2yNsVVS2h0" data-yt="f2yNsVVS2h0" aria-label="Play the video: Demo: Attentive Illumination Decomposition for Multi-Illuminant WB"><img src="../../img/aid/video.webp" alt="" width="1280" height="720" loading="lazy"><i></i></a>
+    <figure class="fig"><img src="../../img/aid/demo.webp" alt="Two scenes shown as input, decomposition, white balance per illuminant, full white balance and illuminant manipulation" width="1280" height="466" loading="lazy"></figure>
   </section>
   <section>
     <h2>BibTeX</h2>

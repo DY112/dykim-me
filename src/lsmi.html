@@ -10,23 +10,23 @@
     <h2>Abstract</h2>
     <div class="split">
       <p><b><i>We introduce a Large Scale Multi-Illuminant (LSMI) Dataset that contains 7,486 images, captured with three different cameras on more than 2,700 scenes with two or three illuminants.</i></b> For each image in the dataset, the new dataset provides not only the pixel-wise ground truth illumination but also the chromaticity of each illuminant in the scene and the mixture ratio of illuminants per pixel. Images in our dataset are mostly captured with illuminants existing in the scene, and the ground truth illumination is computed by taking the difference between the images with different illumination combination. Therefore, our dataset captures natural composition in the real-world setting with wide field-of-view, providing more extensive dataset compared to existing datasets for multi-illumination white balance. As conventional single illuminant white balance algorithms cannot be directly applied, we also apply per-pixel DNN-based white balance algorithm and show its effectiveness against using patch-wise white balancing. We validate the benefits of our dataset through extensive analysis including a user-study, and expect the dataset to make meaningful contribution for future work in white balancing.</p>
-      <figure class="fig"><img src="{R}img/lsmi/teaser.png" alt="Three scenes under mixed light, each beside its per-pixel illuminant map" width="1280" height="1449" loading="lazy"></figure>
+      <figure class="fig"><img src="{R}img/lsmi/teaser.webp" alt="Three scenes under mixed light, each beside its per-pixel illuminant map" width="1280" height="1449" loading="lazy"></figure>
     </div>
   </section>
   <section>
     <h2>Capturing Environment</h2>
     <div class="pair">
-      <figure class="fig"><img src="{R}img/lsmi/scene-2.gif" alt="A room photographed as its two lights are switched in turn" width="1280" height="719" loading="lazy"><figcaption>2-illuminant Scene</figcaption></figure>
-      <figure class="fig"><img src="{R}img/lsmi/scene-3.gif" alt="A desk photographed as its three lights are switched in turn" width="1280" height="719" loading="lazy"><figcaption>3-illuminant Scene</figcaption></figure>
+      <figure class="fig"><video class="clip" src="{R}img/lsmi/scene-2.mp4" poster="{R}img/lsmi/scene-2-poster.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="A room photographed as its two lights are switched in turn"></video><figcaption>2-illuminant Scene</figcaption></figure>
+      <figure class="fig"><video class="clip" src="{R}img/lsmi/scene-3.mp4" poster="{R}img/lsmi/scene-3-poster.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="A desk photographed as its three lights are switched in turn"></video><figcaption>3-illuminant Scene</figcaption></figure>
     </div>
   </section>
   <section>
     <h2>Pixel-level GT Labeling Method</h2>
-    <figure class="fig"><img src="{R}img/lsmi/labeling.png" alt="How the ground truth is made: one light is isolated by subtracting two shots, then the coefficient map and illumination map follow" width="1280" height="492" loading="lazy"></figure>
+    <figure class="fig"><img src="{R}img/lsmi/labeling.webp" alt="How the ground truth is made: one light is isolated by subtracting two shots, then the coefficient map and illumination map follow" width="1280" height="492" loading="lazy"></figure>
   </section>
   <section>
     <h2>Samples</h2>
-    <figure class="fig"><img src="{R}img/lsmi/samples.png" alt="Sample scenes: the original photo, its coefficient map and the white-balanced result" width="1280" height="822" loading="lazy"><figcaption>*Images are converted to sRGB after WB for visibility</figcaption></figure>
+    <figure class="fig"><img src="{R}img/lsmi/samples.webp" alt="Sample scenes: the original photo, its coefficient map and the white-balanced result" width="1280" height="822" loading="lazy"><figcaption>*Images are converted to sRGB after WB for visibility</figcaption></figure>
   </section>
   <section>
     <h2>BibTeX</h2>
