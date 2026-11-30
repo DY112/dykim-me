@@ -137,6 +137,8 @@ main .list.wide > li { display: grid; grid-template-columns: 6.5rem minmax(0, 1f
   .row.intro > .txt { padding: 22px 0 0; }
   .say { font-size: 18px; }
   .exp { gap: 30px; }
+  .exp .org { order: 1; }
+  .exp .when { order: 2; flex-basis: 100%; }   /* phones: role, then place, then dates */
   .list { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   main .list.wide > li { grid-template-columns: minmax(0, 1fr); }
   .foot { margin-left: 0; }

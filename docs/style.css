@@ -151,7 +151,7 @@ section:has(.list) h2 { margin-top: 42px; }
 .links a:hover { background: var(--chip-2); }
 .links a:active { transform: scale(0.96); }
 /* a link out from the middle of a line (thesis, certificate): a small arrow glyph; its name shows above it under the pointer */
-main a.ext { position: relative; display: inline-block; margin-left: 1px; padding: 2px; border-radius: 5px; vertical-align: -3px; background: none; line-height: 0; transition: background-color 0.2s ease; }
+main a.ext { position: relative; display: inline-block; margin-left: 1px; padding: 2px; border-radius: 5px; vertical-align: middle; translate: 0 -1px; background: none; line-height: 0; transition: background-color 0.2s ease; }
 main a.ext:hover { background: var(--chip-2); }
 .ext svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .social a::after, .ext::after { content: attr(aria-label); position: absolute; z-index: 1; bottom: calc(100% + 7px); left: 50%; translate: -50% 0; padding: 4px 9px; border-radius: 7px; background: var(--ink); color: var(--bg); font: 400 12px/16px Lato, sans-serif; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; }
@@ -265,7 +265,7 @@ main a.ext:hover { background: var(--chip-2); }
   .social { gap: 12px; }
   .social a { width: 42px; height: 42px; }
   .social svg { width: 20px; height: 20px; }
-  main a.ext { padding: 6px; vertical-align: -7px; }
+  main a.ext { padding: 7px; margin: -7px -3px -7px -2px; vertical-align: middle; }   /* a larger place to press without moving the glyph off its line */
 }
 
 @media (prefers-reduced-motion: no-preference) {
