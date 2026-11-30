@@ -56,3 +56,11 @@ if (/(^|\.)dykim\.me$/.test(location.hostname)) addEventListener('load', () => s
   gtag('js', new Date()); gtag('config', 'G-KL3H68XLCP');
   const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-KL3H68XLCP'; document.head.append(s);
 }, 0));
+// entrances: things ease up into place the first time they come into view, neighbours a beat apart
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('main h2, .exp > li, .pubs .row, .list > li, .foot, .paper header, .paper section, .gallery > p, .shots').forEach((el) => {
+    const sibs = [...el.parentElement.children].filter((s) => s.tagName === el.tagName); el.style.setProperty('--d', `${Math.min(sibs.indexOf(el), 3) * 0.07}s`);
+    el.classList.add('rv'); io.observe(el);
+  });
+}

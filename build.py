@@ -32,9 +32,9 @@ HEAD = '''<!doctype html>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1c20" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{R}img/logo.gif">
-<link rel="preload" href="{R}fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{R}fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{R}fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{R}style.css">
+<link rel="stylesheet" href="{R}refine.css">
 <script type="application/ld+json">{ld}</script>
 <script>
 // before the first paint: the mode chosen here before (light, dark or system) and the theme it comes to
@@ -50,7 +50,7 @@ HEAD = '''<!doctype html>
   <nav aria-label="Site" id="nav"><div class="navin">
     <a href="{R}"{cur_home}>Home</a>
     <div class="drop">
-      <button type="button" aria-haspopup="true"{cur_proj}>Projects 🔍<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></button>
+      <button type="button" aria-haspopup="true"{cur_proj}>Projects<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></button>
       <ul>
         <li><a href="{R}projects/lsmi/">LSMI</a></li>
         <li><a href="{R}projects/aid/">AID</a></li>
@@ -58,7 +58,7 @@ HEAD = '''<!doctype html>
         <li><a href="https://dy112.github.io/rawgen-page/">RawGen</a></li>
       </ul>
     </div>
-    <a href="{R}gallery/"{cur_gal}>Gallery 📷</a>
+    <a href="{R}gallery/"{cur_gal}>Gallery</a>
   </div></nav>
   <button type="button" class="theme" id="theme" aria-label="Colour mode"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="tm"><rect width="24" height="24" fill="#fff"/><circle class="cut" cx="17.5" cy="6.5" r="7" fill="#000"/></mask><g class="sys"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M9 20h6M12 16v4"/></g><g mask="url(#tm)"><circle class="orb" cx="12" cy="12" r="5"/></g><path class="rays" d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></svg></button>
   <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>

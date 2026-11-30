@@ -18,9 +18,9 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1c20" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="img/logo.gif">
-<link rel="preload" href="fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="refine.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://www.dykim.me/#site", "url": "https://www.dykim.me/", "name": "DongYoung Kim", "author": {"@id": "https://www.dykim.me/#me"}}, {"@type": "ProfilePage", "url": "https://www.dykim.me/", "name": "DongYoung Kim", "mainEntity": {"@id": "https://www.dykim.me/#me"}}, {"@type": "Person", "@id": "https://www.dykim.me/#me", "name": "DongYoung Kim", "alternateName": ["Dongyoung Kim", "Dong Young Kim", "Dong-Young Kim"], "url": "https://www.dykim.me/", "image": "https://www.dykim.me/img/og/home.jpg", "jobTitle": "Senior Research Scientist", "worksFor": {"@type": "Organization", "name": "Samsung AI Center, Toronto", "url": "https://research.samsung.com/aicenter_toronto"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Yonsei University"}, "knowsAbout": ["Computational photography", "Color constancy", "White balance", "Multi-illuminant white balance", "Camera raw image generation", "Reverse ISP", "Image signal processor", "Image quality assessment", "Vision-language models", "Deep learning"], "sameAs": ["https://scholar.google.co.kr/citations?user=7LmyboQAAAAJ", "https://github.com/DY112", "https://www.linkedin.com/in/dykim95/", "https://x.com/dongyong0112"]}, {"@type": "ScholarlyArticle", "headline": "RawGen: Learning Camera Raw Image Generation", "name": "RawGen: Learning Camera Raw Image Generation", "datePublished": "2026", "url": "https://arxiv.org/abs/2604.00093", "author": {"@id": "https://www.dykim.me/#me"}, "publisher": {"@type": "Organization", "name": "ECCV"}}, {"@type": "ScholarlyArticle", "headline": "LIIFusion: Coarse-to-fine Framework for Generative MEF via Implicit Neural Representation", "name": "LIIFusion: Coarse-to-fine Framework for Generative MEF via Implicit Neural Representation", "datePublished": "2026", "url": "https://arxiv.org/abs/2607.17611", "author": {"@id": "https://www.dykim.me/#me"}, "publisher": {"@type": "Organization", "name": "ECCV"}}, {"@type": "ScholarlyArticle", "headline": "CCMNet: Leveraging Calibrated Color Correction Matrices for Cross-Camera Color Constancy", "name": "CCMNet: Leveraging Calibrated Color Correction Matrices for Cross-Camera Color Constancy", "datePublished": "2025", "url": "https://www.dykim.me/projects/ccmnet/", "author": {"@id": "https://www.dykim.me/#me"}, "publisher": {"@type": "Organization", "name": "ICCV"}}, {"@type": "ScholarlyArticle", "headline": "ORIDa: Object-centric Real-world Image Composition Dataset", "name": "ORIDa: Object-centric Real-world Image Composition Dataset", "datePublished": "2025", "url": "https://arxiv.org/abs/2506.08964", "author": {"@id": "https://www.dykim.me/#me"}, "publisher": {"@type": "Organization", "name": "CVPR"}}, {"@type": "ScholarlyArticle", "headline": "ATTIQA: Generalizable Image Quality Feature Extractor using Attribute-aware Pretraining", "name": "ATTIQA: Generalizable Image Quality Feature Extractor using Attribute-aware Pretraining", "datePublished": "2024", "url": "https://arxiv.org/abs/2406.01020", "author": {"@id": "https://www.dykim.me/#me"}, "publisher": {"@type": "Organization", "name": "ACCV"}}, {"@type": "ScholarlyArticle", "headline": "Attentive Illumination Decomposition Model for Multi-Illuminant White Balancing", "name": "Attentive Illumination Decomposition Model for Multi-Illuminant White Balancing", "datePublished": "2024", "url": "https://www.dykim.me/projects/aid/", "author": {"@id": "https://www.dykim.me/#me"}, "publisher": {"@type": "Organization", "name": "CVPR"}}, {"@type": "ScholarlyArticle", "headline": "Large Scale Multi-Illuminant (LSMI) Dataset for Developing White Balance Algorithm Under Mixed Illumination", "name": "Large Scale Multi-Illuminant (LSMI) Dataset for Developing White Balance Algorithm Under Mixed Illumination", "datePublished": "2021", "url": "https://www.dykim.me/projects/lsmi/", "author": {"@id": "https://www.dykim.me/#me"}, "publisher": {"@type": "Organization", "name": "ICCV"}}]}</script>
 <script>
 // before the first paint: the mode chosen here before (light, dark or system) and the theme it comes to
@@ -36,7 +36,7 @@
   <nav aria-label="Site" id="nav"><div class="navin">
     <a href="" aria-current="page">Home</a>
     <div class="drop">
-      <button type="button" aria-haspopup="true">Projects 🔍<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></button>
+      <button type="button" aria-haspopup="true">Projects<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></button>
       <ul>
         <li><a href="projects/lsmi/">LSMI</a></li>
         <li><a href="projects/aid/">AID</a></li>
@@ -44,7 +44,7 @@
         <li><a href="https://dy112.github.io/rawgen-page/">RawGen</a></li>
       </ul>
     </div>
-    <a href="gallery/">Gallery 📷</a>
+    <a href="gallery/">Gallery</a>
   </div></nav>
   <button type="button" class="theme" id="theme" aria-label="Colour mode"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="tm"><rect width="24" height="24" fill="#fff"/><circle class="cut" cx="17.5" cy="6.5" r="7" fill="#000"/></mask><g class="sys"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M9 20h6M12 16v4"/></g><g mask="url(#tm)"><circle class="orb" cx="12" cy="12" r="5"/></g><path class="rays" d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></svg></button>
   <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
@@ -73,32 +73,32 @@
   </section>
 
   <section>
-    <h2>🔎 Experience</h2>
+    <h2>Experience</h2>
     <ul class="exp">
       <li><img src="img/aic.webp" alt="Samsung AI Center-Toronto" width="1280" height="1280">
         <div><h3>Senior Research Scientist <span class="when">Mar 2026 – Present</span></h3>
-          <ul><li>Manager: <a href="https://scholar.google.com/citations?user=7EFMKWUAAAAJ&amp;hl=en">Alex Levinshtein</a></li>
-            <li>Project: Vision-Language Models</li></ul>
+          <ul><li><span class="k">Manager</span> <a href="https://scholar.google.com/citations?user=7EFMKWUAAAAJ&amp;hl=en">Alex Levinshtein</a></li>
+            <li><span class="k">Project</span> Vision-Language Models</li></ul>
           <h3 class="then">Research Intern <span class="when">Sep 2025 – Feb 2026</span></h3>
-          <ul><li>Mentors: <a href="https://www.eecs.yorku.ca/~mbrown/">Michael S. Brown</a>, <a href="https://www.mafifi.info">Mahmoud Afifi</a>, <a href="https://abhijithpunnappurath.github.io">Abhijith Punnappurath</a></li>
-            <li>Project: Generative Photography</li></ul></div></li>
+          <ul><li><span class="k">Mentors</span> <a href="https://www.eecs.yorku.ca/~mbrown/">Michael S. Brown</a>, <a href="https://www.mafifi.info">Mahmoud Afifi</a>, <a href="https://abhijithpunnappurath.github.io">Abhijith Punnappurath</a></li>
+            <li><span class="k">Project</span> Generative Photography</li></ul></div></li>
       <li><img src="img/sony.webp" alt="Sony AI" width="1280" height="1280">
         <div><h3>Research Intern</h3>
-          <ul><li>Mentors: <a href="https://scholar.google.co.uk/citations?user=Xyx07kUAAAAJ&amp;hl=en">Radu Berdan</a>, <a href="https://ai.sony/people/Daisuke-Iso/">Daisuke Iso</a></li>
-            <li>Project: Reverse ISP, RAW image reconstruction</li></ul></div></li>
+          <ul><li><span class="k">Mentors</span> <a href="https://scholar.google.co.uk/citations?user=Xyx07kUAAAAJ&amp;hl=en">Radu Berdan</a>, <a href="https://ai.sony/people/Daisuke-Iso/">Daisuke Iso</a></li>
+            <li><span class="k">Project</span> Reverse ISP, RAW image reconstruction</li></ul></div></li>
       <li><img src="img/sait.webp" alt="Samsung" width="1280" height="1280">
         <div><h3>Samsung Advance Institute of Technology (SAIT)</h3>
           <ul><li><b>Conducted Industry-Academia collaboration projects</b> during graduate student period</li>
-            <li>Project: AI-ISP, Deep Spatially-varying WB Algorithm, Image Quality Assessment</li></ul></div></li>
+            <li><span class="k">Project</span> AI-ISP, Deep Spatially-varying WB Algorithm, Image Quality Assessment</li></ul></div></li>
       <li><img src="img/yonsei.webp" alt="Yonsei University" width="1250" height="1251">
         <div><h3>Ph.D in Computer Science</h3>
-          <ul><li>Advisor: Prof. <a href="https://www.ciplab.kr/members/professor">Seon Joo Kim</a></li>
-            <li>Thesis - <i>Deep Learning Strategies for Generalized Computational Color Constancy: From Multi-Illuminant to Cross-Camera Scenarios</i> <a href="https://drive.google.com/file/d/1vpo_uQS8cPjsD2bfNjk2EgMpDcRt2D1V/view?usp=sharing" class="ext" aria-label="Thesis (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5.5H6.5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V14M13.5 4.5h6v6M19.5 4.5l-8 8"/></svg></a></li></ul></div></li>
+          <ul><li><span class="k">Advisor</span> Prof. <a href="https://www.ciplab.kr/members/professor">Seon Joo Kim</a></li>
+            <li><span class="k">Thesis</span> <i>Deep Learning Strategies for Generalized Computational Color Constancy: From Multi-Illuminant to Cross-Camera Scenarios</i> <a href="https://drive.google.com/file/d/1vpo_uQS8cPjsD2bfNjk2EgMpDcRt2D1V/view?usp=sharing" class="ext" aria-label="Thesis (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5.5H6.5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V14M13.5 4.5h6v6M19.5 4.5l-8 8"/></svg></a></li></ul></div></li>
     </ul>
   </section>
 
   <section class="pubs">
-    <h2>📜 Publications</h2>
+    <h2>Publications</h2>
 
     <article class="row first">
       <div class="thumb"><iframe src="slider.html" title="RawGen: drag to compare the FLUX.1 image with the raw image RawGen makes from it"></iframe></div>
@@ -181,7 +181,7 @@
   </section>
 
   <section>
-    <h2>🏅 Awards &amp; Honors</h2>
+    <h2>Awards &amp; Honors</h2>
     <ul class="list">
       <li><b>Best Paper - Yonsei University Innovation Paper Award</b>
         <ul class="ink"><li>Yonsei University Graduate School</li><li>"Attentive Illumination Decomposition for Multi-Illuminant White Balancing"</li></ul></li>
@@ -199,10 +199,10 @@
   </section>
 
   <section>
-    <h2>🧐 Reviewer Services</h2>
+    <h2>Reviewer Services</h2>
     <ul class="list wide">
-      <li><b>Conference:</b> CVPR (2024,2025*,2026), ICCV (2023,2025), NeurIPS (2023,2026), ECCV (2024,2026), ACCV (2024), BMVC (2026)</li>
-      <li><b>Journal:</b> TPAMI (2023,2025), IJCV (2024,2025), CVIU (2022,2023), CVM(2024), TCSVT(2024)</li>
+      <li><b>Conference</b> CVPR (2024,2025*,2026), ICCV (2023,2025), NeurIPS (2023,2026), ECCV (2024,2026), ACCV (2024), BMVC (2026)</li>
+      <li><b>Journal</b> TPAMI (2023,2025), IJCV (2024,2025), CVIU (2022,2023), CVM(2024), TCSVT(2024)</li>
     </ul>
     <p class="foot">*Outstanding reviewer</p>
   </section>
