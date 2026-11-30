@@ -4,13 +4,13 @@
 @font-face { font-family: "Hanken Grotesk"; font-weight: 100 900; font-style: italic; font-display: swap; src: url("fonts/hanken-grotesk-italic.woff2") format("woff2"); }
 
 :root { --sans: "Hanken Grotesk", Lato, system-ui, sans-serif; --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
-  --ink: #23262b; --strong: #0d0e10; --ink-2: #5b616b; --ink-3: #8b919b; --nav: #16181b; --link: #2456c7; --head: #0d0e10; --line: #e7e9ec; --rule: #c9cdd3;
+  --ink: #23262b; --strong: #0d0e10; --ink-2: #4d535c; --ink-3: #6a707a; --nav: #16181b; --link: #2456c7; --head: #0d0e10; --line: #e7e9ec; --rule: #c9cdd3;
   --chip: rgb(15 23 42 / 0.045); --chip-2: rgb(36 86 199 / 0.09); --tile: #fff; }
-:root[data-theme="dark"] { --bg: #17191c; --ink: #cfd3d9; --strong: #f4f5f6; --ink-2: #9aa0aa; --ink-3: #717782; --nav: #e6e8eb; --link: #8fb4ff; --head: #f4f5f6; --line: #2b2f35; --rule: #4a4f57;
+:root[data-theme="dark"] { --bg: #17191c; --ink: #cfd3d9; --strong: #f4f5f6; --ink-2: #aab0b9; --ink-3: #8f95a0; --nav: #e6e8eb; --link: #8fb4ff; --head: #f4f5f6; --line: #2b2f35; --rule: #4a4f57;
   --chip: rgb(255 255 255 / 0.06); --chip-2: rgb(143 180 255 / 0.14); --tile: #eef0f2; }
 
 html { scroll-behavior: smooth; }
-body { font-family: var(--sans); font-size: 16px; line-height: 1.6; letter-spacing: -0.003em; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { font-family: var(--sans); font-size: 16px; line-height: 1.6; letter-spacing: -0.003em; font-weight: 430; -webkit-font-smoothing: auto; text-rendering: optimizeLegibility; }
 ::selection { background: var(--chip-2); }
 main { width: min(1040px, calc(100% - 56px)); }
 b, h1, h3 { font-weight: 650; }
@@ -116,6 +116,14 @@ main .list.wide > li { display: grid; grid-template-columns: 6.5rem minmax(0, 1f
 .rv { opacity: 0; transform: translateY(16px); transition: opacity 0.9s var(--ease) var(--d, 0s), transform 0.9s var(--ease) var(--d, 0s); }
 .rv.in { opacity: 1; transform: none; }
 
+/* legibility: no grey below 4.5:1 against the page, nothing thinner than regular, no text under 14 px.
+   (Thin smoothing is kept for dark only, in style.css: light letters on dark render heavier.) */
+.role, .about, .mail, .exp .org, .exp .when, main .exp li li, .exp .k, .pubs .who, .foot, main .list li li, .list.wide b, .fig figcaption, .paper .aff { font-weight: 450; }
+.exp .when, .foot, .list.wide b, .exp .k { font-size: 14px; }
+.mail { font-size: 14.5px; }
+.pubs .venue { font-size: 13px; color: var(--ink); }
+.social a::after, .ext::after { font-size: 13px; }
+
 @media (max-width: 47.99rem) {
   /* the bar grows to hold the opened menu (its height is fixed only on wide screens) */
   .top { height: auto; min-height: 60px; padding: 0 12px 0 18px; }
@@ -135,6 +143,10 @@ main .list.wide > li { display: grid; grid-template-columns: 6.5rem minmax(0, 1f
   .pubs .thumb { padding-right: 0; }
   .pubs .txt, .pubs .first .txt { padding-top: 16px; }
   .pubs h3 { font-size: 19.5px; }
+  /* phones: running text at 16 px or more, secondary lines at 15 */
+  .about, .pubs .desc { font-size: 16px; }
+  .pubs .who, main .exp li li, main .list li li, .exp .org { font-size: 15px; }
+  .role { font-size: 16.5px; }
   h2 { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .rv { opacity: 1; transform: none; } }
