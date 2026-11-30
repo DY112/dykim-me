@@ -50,3 +50,9 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.25 });
   document.querySelectorAll('video.clip').forEach((v) => io.observe(v));
 }
+// visits are counted with Google Analytics (the old site's own property), loaded once the page has finished so it never holds the page up; not on local previews
+if (/(^|\.)dykim\.me$/.test(location.hostname)) addEventListener('load', () => setTimeout(() => {
+  window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date()); gtag('config', 'G-KL3H68XLCP');
+  const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-KL3H68XLCP'; document.head.append(s);
+}, 0));
