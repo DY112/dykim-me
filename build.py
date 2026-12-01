@@ -27,6 +27,8 @@ HEAD = '''<!doctype html>
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@dongyong0112">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -74,7 +76,7 @@ TAIL = '''</main>
 
 PERSON = {
     '@type': 'Person', '@id': SITE + '/#me', 'name': ME, 'alternateName': ['Dongyoung Kim', 'Dong Young Kim', 'Dong-Young Kim'], 'url': SITE + '/',
-    'image': SITE + '/img/og/home.jpg', 'jobTitle': 'Senior Research Scientist',
+    'image': SITE + '/img/profile.webp', 'jobTitle': 'Senior Research Scientist',
     'worksFor': {'@type': 'Organization', 'name': 'Samsung AI Center, Toronto', 'url': 'https://research.samsung.com/aicenter_toronto'},
     'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'Yonsei University'},
     'knowsAbout': ['Computational photography', 'Color constancy', 'White balance', 'Multi-illuminant white balance', 'Camera raw image generation', 'Reverse ISP', 'Image signal processor', 'Image quality assessment', 'Vision-language models', 'Deep learning'],
