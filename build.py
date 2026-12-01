@@ -33,7 +33,7 @@ HEAD = '''<!doctype html>
 <meta name="twitter:site" content="@dongyong0112">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1c20" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" href="{R}img/favicon.png">
+<link rel="icon" type="image/png" href="{R}img/favicon.png"> <link rel="apple-touch-icon" href="{R}img/apple-touch-icon.png">
 <link rel="preload" href="{R}fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{R}style.css">
 <link rel="stylesheet" href="{R}refine.css">
