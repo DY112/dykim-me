@@ -6,3 +6,14 @@
 !/src/
 !/docs/
 .DS_Store
+# source material kept with the site: share-card template, favicon and paper-figure originals, old-site images
+!/research/
+/research/*
+!/research/og/
+!/research/favicon/
+!/research/papers-src/
+!/_backup/
+/_backup/*
+!/_backup/google-sites/
+/_backup/google-sites/*
+!/_backup/google-sites/images/

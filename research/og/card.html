@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Share-preview card, 1200x630. Rendered to docs/img/og/*.jpg by make_og.sh. -->
+<style>
+  @font-face { font-family: HG; src: url(../../docs/fonts/hanken-grotesk.woff2) format("woff2"); font-weight: 100 900; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  /* Slack and KakaoTalk crop to the centre square, so everything sits inside the middle 630px. */
+  body { display: flex; flex-direction: column-reverse; align-items: center; justify-content: center; gap: 30px; padding: 0 300px; text-align: center; background: #f4f5f7; color: #0d0e10; font-family: HG, sans-serif; }
+  .t { min-width: 0; }
+  .tag { display: inline-block; margin-bottom: 14px; padding: 4px 14px; border-radius: 99px; box-shadow: inset 0 0 0 1.5px #c9cdd3; color: #4d535c; font-size: 20px; font-weight: 500; }
+  h1 { font-size: 66px; line-height: 1.04; font-weight: 650; letter-spacing: -0.03em; text-wrap: balance; }
+  .paper h1 { font-size: 33px; line-height: 1.18; letter-spacing: -0.022em; }
+  .sub { margin-top: 14px; font-size: 28px; line-height: 1.35; color: #23262b; font-weight: 450; }
+  .sub b { display: block; color: #2456c7; font-weight: 450; }
+  .say { margin-top: 12px; font-size: 23px; line-height: 1.4; color: #4d535c; font-weight: 450; }
+  .pic { flex: none; width: 260px; height: 260px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 10px #fff, 0 0 0 11.5px #dfe2e6; }
+  .fig { flex: none; width: 580px; height: 300px; padding: 16px; border-radius: 22px; background: #fff; object-fit: contain; box-shadow: 0 0 0 1.5px #dfe2e6; }
+    .photo h1 { color: #f4f5f6; }
+  .photo { padding: 0 72px 56px; justify-content: flex-start; background-size: cover; background-position: center; }
+</style>
+<body>
+<script>
+  const q = new URLSearchParams(location.search), kind = q.get('kind') || 'home', img = '../../docs/img/' + q.get('img');
+  if (kind === 'home') document.body.innerHTML = `<div class="t"><h1>DongYoung Kim</h1><p class="sub">Senior Research Scientist<b>Samsung AI Center, Toronto</b></p><p class="say">Computational photography with deep learning</p></div><img class="pic" src="${img}">`;
+  else if (kind === 'paper') { document.body.className = 'paper'; document.body.innerHTML = `<div class="t"><span class="tag">${q.get('venue')}</span><h1>${q.get('title')}</h1></div><img class="fig" src="${img}">`; }
+  else { document.body.className = 'photo'; document.body.style.backgroundImage = `linear-gradient(to top, rgba(10,11,13,.88), rgba(10,11,13,0) 60%), url(${img})`; document.body.innerHTML = `<div class="t"><h1>${q.get('title')}</h1><p class="say" style="color:#e6e8eb;margin-top:14px">Photographs by DongYoung Kim</p></div>`; }
+</script>
