@@ -3,7 +3,7 @@
 @font-face { font-family: "Hanken Grotesk"; font-weight: 100 900; font-display: swap; src: url("fonts/hanken-grotesk.woff2") format("woff2"); }
 @font-face { font-family: "Hanken Grotesk"; font-weight: 100 900; font-style: italic; font-display: swap; src: url("fonts/hanken-grotesk-italic.woff2") format("woff2"); }
 
-:root { --sans: "Hanken Grotesk", Lato, system-ui, sans-serif; --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+:root { --sans: "Hanken Grotesk", Lato, system-ui, sans-serif; --ease: cubic-bezier(0.22, 0.7, 0.2, 1); --t: 0.4s;
   --ink: #23262b; --strong: #0d0e10; --ink-2: #4d535c; --ink-3: #6a707a; --nav: #16181b; --link: #2456c7; --head: #0d0e10; --line: #e7e9ec; --rule: #c9cdd3;
   --chip: rgb(15 23 42 / 0.045); --chip-2: rgb(36 86 199 / 0.09); --tile: #fff; }
 :root[data-theme="dark"] { --bg: #17191c; --ink: #cfd3d9; --strong: #f4f5f6; --ink-2: #aab0b9; --ink-3: #8f95a0; --nav: #e6e8eb; --link: #8fb4ff; --head: #f4f5f6; --line: #2b2f35; --rule: #4a4f57;
@@ -21,12 +21,12 @@ a { transition: color 0.2s var(--ease); }
 .top a, .top button { font-family: var(--sans); font-size: 15px; font-weight: 500; letter-spacing: -0.005em; }
 .brand { gap: 12px; font-size: 16.5px !important; font-weight: 650 !important; letter-spacing: -0.015em !important; }
 .brand img { width: 34px; height: 34px; }
-.navin > a, .drop > button { padding: 6px 12px; color: var(--ink-2); transition: background-color 0.25s var(--ease), color 0.25s var(--ease); }
+.navin > a, .drop > button { padding: 6px 12px; color: var(--ink-2); transition: background-color var(--t) var(--ease), color var(--t) var(--ease); }
 .navin > a:hover, .drop:hover > button, .drop:focus-within > button, .top [aria-current], .top .here { color: var(--strong); }
 .top [aria-current], .top .here { font-weight: 600; }
 .drop ul { border-radius: 14px; }
 .drop li a { color: var(--ink); font-weight: 450; }
-.theme { background: none; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.25s var(--ease), background-color 0.25s var(--ease); }
+.theme { background: none; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow var(--t) var(--ease), background-color var(--t) var(--ease); }
 .theme:hover { background: var(--chip); }
 
 /* who */
@@ -42,12 +42,12 @@ h1 { margin-top: 0; font-size: clamp(34px, 4.4vw, 46px); line-height: 1.06; lett
 .about { margin-top: 10px; max-width: 40rem; font-size: 15px; line-height: 1.65; }
 .mail { margin-top: 16px; font-size: 14px; color: var(--ink-3); }
 .social { gap: 10px; margin: 16px 0 0 -2px; }
-.social a { width: 40px; height: 40px; background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); transition: box-shadow 0.25s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease); }
+.social a { width: 40px; height: 40px; background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); transition: box-shadow var(--t) var(--ease), background-color var(--t) var(--ease), color var(--t) var(--ease); }
 .social svg { width: 19px; height: 19px; stroke-width: 1.6; }
 .social b { font-size: 12.5px; font-weight: 650; letter-spacing: 0.03em; color: inherit; }
 /* under the pointer the disc fills with ink and the glyph turns to the page colour: nothing moves */
 .social a:hover, .social a:focus-visible { background: var(--strong); box-shadow: inset 0 0 0 1px var(--strong); color: var(--bg); }
-.social a::after, .ext::after { font-family: var(--sans); font-weight: 500; border-radius: 8px; }
+.social a::after, .ext::after { font-family: var(--sans); font-weight: 500; border-radius: 8px; transition-duration: var(--t); }
 
 /* section heads: plain words, no picture marks */
 h2 { margin-top: 52px; padding: 0; font-size: 22px; line-height: 28px; font-weight: 650; letter-spacing: -0.02em; color: var(--strong); }
@@ -89,7 +89,7 @@ main .exp li li:has(.k) { padding-left: 4.9rem; text-indent: -4.9rem; }   /* a s
 .pubs .won li { font-size: 14.5px; }
 .links { gap: 6px; }
 .pubs .links { margin-top: 16px; }
-.links a { padding: 3px 12px 4px 10px; background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 14px; font-weight: 500; transition: box-shadow 0.25s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease), transform 0.2s var(--ease); }
+.links a { padding: 3px 12px 4px 10px; background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 14px; font-weight: 500; transition: box-shadow var(--t) var(--ease), background-color var(--t) var(--ease), color var(--t) var(--ease), transform 0.2s var(--ease); }
 .links a:hover { background: var(--chip-2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--link) 45%, transparent); color: var(--link); }
 .links svg { opacity: 0.8; }
 
