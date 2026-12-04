@@ -194,10 +194,13 @@ html:has(.lb[open]) { overflow: hidden; }   /* the page behind stays where it is
   .navin > a, .drop > button { padding: 11px 14px; font-size: 16.5px; }
   .drop ul { border-radius: 0; }
   main { width: calc(100% - 40px); }
-  .intro { padding: 28px 0 40px; }
-  .intro .pic { max-width: 168px; }
-  .row.intro > .txt { padding: 22px 0 0; }
-  .intro .meta { display: flex; flex-direction: column-reverse; text-align: center; }   /* phones: under the text as before, the email line and then the buttons */
+  /* phones: photo, name and place, the ways to reach me, then the words. The text's block dissolves so the buttons can stand between its lines */
+  .intro { display: flex; flex-direction: column; align-items: stretch; padding: 28px 0 40px; }
+  .intro .pic { width: 168px; }
+  .row.intro > .txt { display: contents; }
+  .intro h1 { margin-top: 22px; }
+  .intro .meta { order: 1; text-align: center; }
+  .intro .rule, .intro .say, .intro .about { order: 2; }
   .say { font-size: 18px; }
   .exp { gap: 30px; }
   .exp .org { order: 1; }
