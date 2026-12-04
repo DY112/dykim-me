@@ -51,6 +51,53 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.25 });
   document.querySelectorAll('video.clip').forEach((v) => io.observe(v));
 }
+// gallery: a photo opens large over the page. The arrows, the arrow keys or a sideways swipe go to the next one;
+// the photo on show slips away as the next comes in from the side it was called from (the movement itself is in refine.css)
+{
+  const shots = [...document.querySelectorAll('.shots a')], n = shots.length;
+  if (n) {
+    document.body.insertAdjacentHTML('beforeend', `<dialog class="lb" aria-label="Photo viewer">
+<img alt="">
+<button type="button" class="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+<button type="button" class="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+<button type="button" class="next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+</dialog>`);
+    const lb = document.body.lastElementChild;
+    let big = lb.firstElementChild, at = 0, x0 = 0, y0 = 0, slid = 0, still;
+    // photo i takes the place of the one on show; d says which side it comes in from (1 from the right, -1 from the left, 0 neither)
+    const put = async (i, d) => {
+      const img = new Image(); img.draggable = false; img.alt = shots[i].firstElementChild.alt; img.style.setProperty('--dir', d); img.src = shots[at = i].href;
+      await img.decode().catch(() => {});
+      if (i !== at) return;   // another photo was asked for while this one was loading
+      const old = big; big = img; old.after(img);
+      old.style.setProperty('--dir', d); old.classList.add('out'); setTimeout(() => old.remove(), 600);   // out of the page once it has gone (0.5 s in refine.css)
+      for (const k of [1, n - 1]) new Image().src = shots[(i + k) % n].href;   // the photos either side, fetched before they are asked for
+    };
+    const step = (d) => put((at + d + n) % n, d);
+    shots.forEach((el, i) => el.addEventListener('click', (ev) => {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;   // a new tab or window was asked for: the link does that itself
+      ev.preventDefault(); big.removeAttribute('src'); put(i, 0); lb.showModal();   // whatever was on show last time is not shown again
+    }));
+    lb.querySelector('.x').addEventListener('click', () => lb.close());
+    lb.querySelector('.prev').addEventListener('click', () => step(-1));
+    lb.querySelector('.next').addEventListener('click', () => step(1));
+    lb.addEventListener('click', (ev) => { if (ev.target === lb) lb.close(); });   // the dark around the photo closes it too
+    lb.addEventListener('close', () => shots[at].focus());   // back on the page, at the photo last looked at
+    lb.addEventListener('keydown', (ev) => { if (ev.key === 'ArrowRight') step(1); else if (ev.key === 'ArrowLeft') step(-1); });
+    // a finger across the screen
+    lb.addEventListener('pointerdown', (ev) => { x0 = ev.clientX; y0 = ev.clientY; });
+    lb.addEventListener('pointerup', (ev) => {
+      const dx = ev.clientX - x0; if (ev.pointerType !== 'mouse' && Math.abs(dx) > 40 && Math.abs(dx) > 2 * Math.abs(ev.clientY - y0)) step(dx < 0 ? 1 : -1);
+    });
+    // two fingers across a trackpad: one photo for each swipe, however long it glides on. Nothing behind the photo scrolls, and the browser does not go back a page.
+    lb.addEventListener('wheel', (ev) => {
+      if (ev.ctrlKey) return;   // a pinch: the browser's own zoom
+      ev.preventDefault(); clearTimeout(still); still = setTimeout(() => (slid = 0), 140);
+      if (slid === null || Math.abs(ev.deltaX) <= Math.abs(ev.deltaY)) return;
+      slid += ev.deltaX; if (Math.abs(slid) > 60) { step(slid > 0 ? 1 : -1); slid = null; }
+    }, { passive: false });
+  }
+}
 // visits are counted with Google Analytics (the old site's own property), loaded once the page has finished so it never holds the page up; not on local previews
 if (/(^|\.)dykim\.me$/.test(location.hostname)) addEventListener('load', () => setTimeout(() => {
   window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };

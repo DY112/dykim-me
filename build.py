@@ -5,6 +5,7 @@ Each page is src/<name>.html: the inside of <main>. This script wraps it in the 
 fills in the search metadata, and writes sitemap.xml and robots.txt. Images, style.css, site.js and slider.html
 live in docs/ already. Run: python3 build.py
 """
+import hashlib
 import json
 from pathlib import Path
 
@@ -35,8 +36,8 @@ HEAD = '''<!doctype html>
 <meta name="theme-color" content="#1a1c20" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="{R}img/favicon.png"> <link rel="apple-touch-icon" href="{R}img/apple-touch-icon.png">
 <link rel="preload" href="{R}fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{R}style.css">
-<link rel="stylesheet" href="{R}refine.css">
+<link rel="stylesheet" href="{R}{style}">
+<link rel="stylesheet" href="{R}{refine}">
 <script type="application/ld+json">{ld}</script>
 <script>
 // before the first paint: the mode chosen here before (light, dark or system) and the theme it comes to
@@ -69,7 +70,7 @@ HEAD = '''<!doctype html>
 <main>
 '''
 TAIL = '''</main>
-<script src="{R}site.js"></script>
+<script src="{R}{js}"></script>
 </body>
 </html>
 '''
@@ -128,13 +129,15 @@ PAGES = [
 
 CUR = ' aria-current="page"'
 out = ROOT / 'docs'
+# the stylesheets and the script are asked for with a stamp of their contents, so a new page never meets an older copy a browser has kept
+STAMP = {n: f'{n}?v={hashlib.md5((out / n).read_bytes()).hexdigest()[:8]}' for n in ('style.css', 'refine.css', 'site.js')}
 for path, src, title, desc, image, ld, cur in PAGES:
     R = '../' * path.count('/')          # the way back to the site's top from this page, so it works at any address
     body = (ROOT / 'src' / f'{src}.html').read_text().replace('{R}', R)
     page = HEAD.format(title=title, desc=desc, url=f'{SITE}/{path}', ogtype='profile' if src == 'home' else 'article', image=f'{SITE}/{image}', R=R,
-                       ld=json.dumps(ld, ensure_ascii=False), cur_home=CUR * (cur == 'home'), cur_proj=' class="here"' * (cur == 'proj'), cur_gal=CUR * (cur == 'gal'))
+                       ld=json.dumps(ld, ensure_ascii=False), style=STAMP['style.css'], refine=STAMP['refine.css'], cur_home=CUR * (cur == 'home'), cur_proj=' class="here"' * (cur == 'proj'), cur_gal=CUR * (cur == 'gal'))
     (out / path).mkdir(parents=True, exist_ok=True)
-    (out / path / 'index.html').write_text(page + body + TAIL.format(R=R))
+    (out / path / 'index.html').write_text(page + body + TAIL.format(R=R, js=STAMP['site.js']))
 
 # the old site's home address was /home: send it to the top
 (out / 'home').mkdir(exist_ok=True)

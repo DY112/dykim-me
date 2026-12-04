@@ -223,7 +223,8 @@ main a.ext:hover { background: var(--chip-2); }
 .gallery h1 { color: var(--head); text-align: center; }
 .gallery p { margin: 18px 0 22px; }
 .shots { display: flex; gap: 12px; margin-top: 12px; }
-.shots img { flex: var(--r) 1 0; min-width: 0; width: 0; height: auto; border-radius: 8px; }
+.shots a { flex: var(--r) 1 0; min-width: 0; overflow: hidden; border-radius: 8px; cursor: zoom-in; }   /* each one opens large: site.js */
+.shots img { width: 100%; height: 100%; object-fit: cover; }
 
 @media (max-width: 47.99rem) {
   /* the bar: name, theme button and menu button on one line; the menu opens beneath them */

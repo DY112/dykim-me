@@ -110,7 +110,39 @@ main .list.wide > li { display: grid; grid-template-columns: 6.5rem minmax(0, 1f
 .fig img, .fig video, .video { border-radius: 12px; box-shadow: 0 0 0 1px var(--line); }
 .bib { border-radius: 12px; }
 .gallery h1 { color: var(--strong); text-align: left; }
-.shots img { border-radius: 12px; }
+.shots a { border-radius: 12px; }
+.shots img { transition: transform 0.7s var(--ease); }
+.shots a:hover img { transform: scale(1.025); }
+
+/* a photo opened large: a dark room over the page, the photo as big as the window lets it be */
+.lb { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; place-items: center;
+  background: #0a0b0d; color: #eceef1; opacity: 0; touch-action: pinch-zoom; transition: opacity 0.3s var(--ease), display 0.3s allow-discrete, overlay 0.3s allow-discrete; }
+.lb[open] { display: grid; opacity: 1; }
+html:has(.lb[open]) { overflow: hidden; }   /* the page behind stays where it is, and its scrollbar steps aside */
+@starting-style { .lb[open] { opacity: 0; } }
+.lb::backdrop { background: none; }
+/* Going to the next photo: the one on show slips off to one side and out of focus, quickly; then the next comes in from the other side,
+   a touch large and soft, and settles. Both lie in the same place while they change over. */
+.lb img { grid-area: 1 / 1; width: auto; max-width: calc(100vw - 148px); max-height: calc(100vh - 56px); max-height: calc(100dvh - 56px); border-radius: 6px; user-select: none; -webkit-user-select: none;
+  transition: opacity 0.5s var(--ease) 0.12s, filter 0.5s var(--ease) 0.12s, transform 0.7s var(--ease) 0.12s; }
+@starting-style { .lb img { opacity: 0; transform: translateX(calc(var(--dir, 0) * 2.5rem)) scale(1.015); filter: blur(6px); } }
+.lb img.out { opacity: 0; transform: translateX(calc(var(--dir, 0) * -2.5rem)) scale(0.985); filter: blur(6px);
+  transition: opacity 0.2s cubic-bezier(0.4, 0, 1, 1), filter 0.2s cubic-bezier(0.4, 0, 1, 1), transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+.lb button { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.09); color: inherit; cursor: pointer; transition: background-color var(--t) var(--ease); }
+.lb button:hover { background: rgb(255 255 255 / 0.2); }
+.lb button:focus-visible { outline-color: #fff; }
+.lb button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.lb .x { top: 14px; right: 14px; }
+.lb .prev, .lb .next { top: calc(50% - 22px); }
+.lb .prev { left: 14px; }
+.lb .next { right: 14px; }
+@media (max-width: 47.99rem) {
+  /* phones: the photo keeps clear of the buttons; the arrows sit together under it, within reach of a thumb */
+  .lb img { max-width: calc(100vw - 24px); max-height: calc(100vh - 144px); max-height: calc(100dvh - 144px); }
+  .lb .prev, .lb .next { top: auto; bottom: 14px; }
+  .lb .prev { left: calc(50% - 54px); }
+  .lb .next { right: calc(50% - 54px); }
+}
 
 /* entrances: site.js marks things as they come into view; each eases up into place once, the ones beside it a beat later */
 .rv { opacity: 0; transform: translateY(16px); transition: opacity 0.9s var(--ease) var(--d, 0s), transform 0.9s var(--ease) var(--d, 0s); }
