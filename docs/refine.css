@@ -29,15 +29,21 @@ a { transition: color 0.2s var(--ease); }
 .theme { background: none; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow var(--t) var(--ease), background-color var(--t) var(--ease); }
 .theme:hover { background: var(--chip); }
 
-/* who */
-.intro { align-items: center; padding: 44px 0 52px; }
-.intro .pic { grid-column: 1 / 4; padding: 0 28px 0 0; }
+/* who. On a wide screen the photo's column also carries the ways to reach me, so the two columns come out about as tall as each other */
+.intro { grid-template: "pic txt" auto "meta txt" 1fr / 16rem minmax(0, 1fr); column-gap: 3.5rem; align-items: start; padding: 48px 0 52px; }
+.intro .pic { grid-area: pic; padding: 0; }
 .intro .pic img { border-radius: 50%; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -18px rgb(15 23 42 / 0.28); }
-.row.intro > .txt { grid-column: 4 / 13; padding: 0 0 0 20px; }
+.row.intro > .txt { grid-area: txt; align-self: center; padding: 0; }
+.intro .meta { grid-area: meta; }
+@media (min-width: 48rem) {
+  .meta .social { justify-content: space-between; gap: 0; margin: 20px 0 0; }   /* the five buttons span the photo's width */
+  .meta .mail { margin-top: 12px; text-align: center; white-space: nowrap; }
+  .meta .social li:first-child a::after { left: 0; translate: none; }   /* the first button stands at the page's edge, so its name tag starts there instead of half outside */
+}
 h1 { margin-top: 0; font-size: clamp(34px, 4.4vw, 46px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 700; }
 .role { margin-top: 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
 .role:first-of-type { margin-top: 14px; color: var(--ink); font-weight: 500; }
-.rule { display: none; }
+.rule { height: 1px; max-width: 40rem; margin-top: 18px; overflow: hidden; background: var(--line); font-size: 0; line-height: 0; }   /* the old row of ━ becomes a hairline, as long as the lines of text under it */
 .say { margin-top: 22px; font-size: 19px; line-height: 1.45; letter-spacing: -0.012em; color: var(--strong); text-wrap: balance; }
 .about { margin-top: 10px; max-width: 40rem; font-size: 15px; line-height: 1.65; }
 .mail { margin-top: 16px; font-size: 14px; color: var(--ink-3); }
@@ -92,6 +98,30 @@ main .exp li li:has(.k) { padding-left: 4.9rem; text-indent: -4.9rem; }   /* a s
 .links a { padding: 3px 12px 4px 10px; background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 14px; font-weight: 500; transition: box-shadow var(--t) var(--ease), background-color var(--t) var(--ease), color var(--t) var(--ease), transform 0.2s var(--ease); }
 .links a:hover { background: var(--chip-2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--link) 45%, transparent); color: var(--link); }
 .links svg { opacity: 0.8; }
+/* papers on a wide screen: one on show at a time, its picture and words side by side; the row of small pictures under it chooses which.
+   site.js makes that row and marks the section "stage"; without it, in print and on phones the papers stay the list above.
+   All of them lie in the same place, so the section is as tall as the tallest and nothing moves when another comes on. */
+.pubs .strip { display: none; }
+@media screen and (min-width: 48rem) {
+  .pubs.stage { display: grid; grid-template-columns: minmax(0, 1fr); padding-bottom: 60px; }
+  .pubs.stage .row { grid-area: 2 / 1; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(28px, 4vw, 44px); align-items: center; margin: 26px 0 0; padding: 0; border: 0; }
+  .pubs.stage .row:not(.on) { visibility: hidden; opacity: 0; transition: opacity 0.12s ease-in, visibility 0s 0.12s; }   /* the one leaving goes quickly */
+  .pubs.stage .row.on { transition: opacity 0.45s var(--ease) 0.1s, transform 0.9s var(--ease); }   /* and the next comes in once it has gone */
+  .pubs.stage .thumb, .pubs.stage .row > .txt { grid-column: auto; padding: 0; }
+  .pubs.stage h3 { font-size: 20px; }
+  .pubs.stage h3 br, .pubs.stage .who br { display: none; }
+  .pubs.stage .who { font-size: 14.5px; }
+  .pubs.stage .desc { font-size: 15.5px; line-height: 1.6; }
+  .pubs .strip { grid-area: 3 / 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 14px; margin: 34px 0 0; padding: 0; list-style: none; }
+  .pubs .strip li { margin: 0; }
+  .pubs .strip button { display: block; width: 100%; padding: 0; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .pubs .strip img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--line); opacity: 0.7; transition: opacity var(--t) var(--ease); }
+  .pubs .strip b { display: block; margin-top: 10px; font-size: 15px; line-height: 1.3; font-weight: 600; color: var(--ink-2); transition: color var(--t) var(--ease); }
+  .pubs .strip span { display: block; font-size: 14px; color: var(--ink-3); }
+  .pubs .strip button:hover img, .pubs .strip [aria-current="true"] img { opacity: 1; }
+  .pubs .strip button:hover b, .pubs .strip [aria-current="true"] b { color: var(--strong); }
+  [data-theme="dark"] .pubs .strip img { filter: brightness(0.9); }
+}
 
 /* awards and reviewing: no bullets; a name and, under it, its quiet lines */
 .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 56px; padding: 26px 0 60px; list-style: none; }
@@ -167,6 +197,7 @@ html:has(.lb[open]) { overflow: hidden; }   /* the page behind stays where it is
   .intro { padding: 28px 0 40px; }
   .intro .pic { max-width: 168px; }
   .row.intro > .txt { padding: 22px 0 0; }
+  .intro .meta { display: flex; flex-direction: column-reverse; text-align: center; }   /* phones: under the text as before, the email line and then the buttons */
   .say { font-size: 18px; }
   .exp { gap: 30px; }
   .exp .org { order: 1; }

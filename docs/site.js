@@ -42,6 +42,25 @@
     const g = G[a.textContent]; if (g) a.insertAdjacentHTML('afterbegin', `<svg class="${g[0]}" viewBox="0 0 24 24" aria-hidden="true">${g[1]}</svg>`);
   }
 }
+// papers on a wide screen: one is on show at a time (refine.css). The row of small pictures under it is made here from the papers themselves;
+// the paper whose picture is pressed, or pointed at for a moment, goes on show. If this never runs, the papers stay a plain list.
+{
+  const pubs = document.querySelector('.pubs');
+  if (pubs) {
+    const rows = [...pubs.querySelectorAll('.row')], strip = document.createElement('ol'); let wait;
+    const show = (i) => rows.forEach((r, k) => { r.classList.toggle('on', k === i); strip.children[k].firstChild.setAttribute('aria-current', k === i); });
+    strip.className = 'strip'; strip.setAttribute('aria-label', 'Choose a paper');
+    rows.forEach((r, i) => {
+      // its short name is the title up to the colon, unless the paper gives one; its picture is the paper's own, or the still it names
+      strip.insertAdjacentHTML('beforeend', `<li><button type="button"><img src="${r.dataset.still || r.querySelector('.thumb img').getAttribute('src')}" alt="" loading="lazy"><b>${r.dataset.short || r.querySelector('h3').textContent.split(':')[0]}</b> <span>${r.querySelector('.venue').textContent}</span></button></li>`);
+      const b = strip.lastChild.firstChild;
+      b.addEventListener('click', () => show(i));
+      b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') wait = setTimeout(show, 110, i); });   // a pointer only passing over chooses nothing
+      b.addEventListener('pointerleave', () => clearTimeout(wait));
+    });
+    pubs.append(strip); pubs.classList.add('stage'); show(0);
+  }
+}
 // films: YouTube is loaded only when the still is pressed; the short LSMI clips play while they are in view
 for (const a of document.querySelectorAll('a.video')) a.addEventListener('click', (e) => {
   e.preventDefault();
@@ -107,7 +126,7 @@ if (/(^|\.)dykim\.me$/.test(location.hostname)) addEventListener('load', () => s
 // entrances: things ease up into place the first time they come into view, neighbours a beat apart
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('main h2, .exp > li, .pubs .row, .list > li, .foot, .paper header, .paper section, .gallery > p, .shots').forEach((el) => {
+  document.querySelectorAll('main h2, .exp > li, .pubs .row, .pubs .strip, .list > li, .foot, .paper header, .paper section, .gallery > p, .shots').forEach((el) => {
     const sibs = [...el.parentElement.children].filter((s) => s.tagName === el.tagName); el.style.setProperty('--d', `${Math.min(sibs.indexOf(el), 3) * 0.07}s`);
     el.classList.add('rv'); io.observe(el);
   });
